@@ -77,7 +77,7 @@ def test_readme_number_check_can_fail():
 def test_readme_is_generated_and_has_required_top_line():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     assert text == _build_readme()
-    assert text.splitlines()[2] == ("Personal project on benchmark/generated instances; "
+    assert text.splitlines()[2] == ("Personal project on generated instances; "
                                     "not a real terminal's data or system.")
     for word in ("## Glossary", "## Results", "## Limitations"):
         assert word in text

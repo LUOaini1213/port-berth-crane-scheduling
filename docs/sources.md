@@ -15,24 +15,28 @@ its SHA-256 next to the generated instances.
 
 ## Methods and literature consulted
 
-These were used as background for the model formulation and the algorithm design. The
-references were written from memory and were **not re-checked online** for this repository;
-treat the bibliographic details as unverified.
+These were used as background for the model formulation and the algorithm design. Authors,
+titles, volumes, issues, pages and DOIs were checked online on 2026-11-15 against the
+publishers' DOI records, RePEc/EconPapers and, for HiGHS, the author's publication page. The
+papers' full texts were not re-read for this check.
 
 - Bierwirth, C. and Meisel, F. (2010). A survey of berth allocation and quay crane scheduling
-  problems in container terminals. European Journal of Operational Research 202(3).
-  Background for the discrete BAP and the time-invariant QCAP terminology.
+  problems in container terminals. European Journal of Operational Research 202(3), 615-627.
+  doi:10.1016/j.ejor.2009.05.031. Background for the discrete BAP and the time-invariant QCAP terminology.
 - Bierwirth, C. and Meisel, F. (2015). A follow-up survey of berth allocation and quay crane
-  scheduling problems in container terminals. European Journal of Operational Research 244(3).
+  scheduling problems in container terminals. European Journal of Operational Research 244(3),
+  675-689. doi:10.1016/j.ejor.2014.12.030.
 - Meisel, F. and Bierwirth, C. (2009). Heuristics for the integration of crane productivity in
-  the berth allocation problem. Transportation Research Part E 45(1). Source of the idea that
+  the berth allocation problem. Transportation Research Part E 45(1), 196-209.
+  doi:10.1016/j.tre.2008.03.001. Source of the idea that
   handling time falls less than proportionally with more cranes (crane interference). The
   exponent 0.9 used here is my own assumption, not a value taken from that paper.
 - Ropke, S. and Pisinger, D. (2006). An adaptive large neighborhood search heuristic for the
-  pickup and delivery problem with time windows. Transportation Science 40(4). Source of the
+  pickup and delivery problem with time windows. Transportation Science 40(4), 455-472.
+  doi:10.1287/trsc.1050.0135. Source of the
   ALNS scheme (destroy/repair operators, adaptive weights, simulated-annealing acceptance).
 - Huangfu, Q. and Hall, J. A. J. (2018). Parallelizing the dual revised simplex method.
-  Mathematical Programming Computation 10. HiGHS, used here through `scipy.optimize.milp`.
+  Mathematical Programming Computation 10(1), 119-142. doi:10.1007/s12532-017-0130-5. HiGHS, used here through `scipy.optimize.milp`.
 
 ## Software
 
@@ -41,7 +45,6 @@ treat the bibliographic details as unverified.
 
 ## Not verified
 
-- Bibliographic details above (volumes, issues, years) were not checked against the publishers.
 - The vessel classes, lengths, workloads, crane ranges, priority weights, cost weights,
   interference exponent, arrival process and due-time slack are assumptions chosen to give
   instances of a plausible shape. None is a measured value from a real terminal.

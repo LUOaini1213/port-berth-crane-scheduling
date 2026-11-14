@@ -1,6 +1,6 @@
 # Berth allocation and quay crane assignment with disruption re-planning
 
-Personal project on benchmark/generated instances; not a real terminal's data or system.
+Personal project on generated instances; not a real terminal's data or system.
 
 All instances here come from the documented random generator in this repository. No public benchmark set and no real port data are used (see `docs/sources.md`).
 
@@ -100,7 +100,9 @@ Baseline: the MIP plan of each 20-vessel instance. Two disruption types, 2 rando
 - delay: ALNS re-planning reached the MIP objective at penalty 1 in 7 of 10 scenarios; the crane loss had to be clamped to cranes already committed in 0 scenarios.
 - breakdown: ALNS re-planning reached the MIP objective at penalty 1 in 7 of 10 scenarios; the crane loss had to be clamped to cranes already committed in 6 scenarios.
 
-Every baseline plan was proven optimal by the MIP.
+Every baseline plan was proven optimal by the MIP in the run reported here.
+
+Re-run check (2026-11-15): `python scripts/run_experiments.py replan` was run again from the same code. The summary table above came out identical. The only difference: for `large_n20_s4` the field `baseline_optimal` went from true to false (same baseline cost 1048; in the re-run the MIP stopped at the 120 s limit before proving optimality). Source: `results/rerun_check.json`.
 
 Extra cost can be negative after a delay: waiting is counted from the vessel's new arrival time, so a vessel that would have waited at anchor anyway records fewer waiting hours. Scenarios from the same instance share a baseline, so the intervals treat them as more independent than they are.
 
@@ -122,7 +124,7 @@ V07 | berth 1 | start h33 | end h45 | 1 crane
 V06 | berth 3 | start h41 | end h51 | 4 cranes
 ```
 
-No language model was run for this README. `scripts/llm_brief.py` can ask a local Ollama model for a narrative that uses placeholders only, then applies the same checks; the tests drive that path with a fake model, and CI never needs a model.
+Local LLM narrative (optional, Ollama `gemma3:4b`, not used in tests or CI): for 10 schedules the model was asked to write the narrative with placeholders only. 0 narratives passed the placeholder rules at the first attempt, 0 after one retry, and 10 fell back to the template. 10 of 10 final briefs passed the number check. 20 of the 20 rejected attempts used placeholder names that are not KPI fields (for example `{Alpha}`), so with this model every brief fell back to the template. Source: `results/llm_brief.json`.
 
 ## Tests
 

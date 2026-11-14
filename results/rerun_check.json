@@ -1,0 +1,17 @@
+{
+ "command": "python scripts/run_experiments.py replan",
+ "compared_with": "results/replan.json as committed in 62b073a",
+ "date": "2026-11-15",
+ "differences": [
+  {
+   "committed": true,
+   "field": "baseline_optimal",
+   "instance": "large_n20_s4",
+   "note": "same baseline cost 1048; in the re-run the MIP stopped at the 120 s limit before proving optimality",
+   "rerun": false,
+   "rows_affected": 4
+  }
+ ],
+ "stage": "replan",
+ "summary_identical": true
+}

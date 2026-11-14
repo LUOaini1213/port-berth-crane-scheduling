@@ -8,6 +8,21 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 
 
+
+def _llm_reasons(llm: dict) -> str:
+    """One sentence on why narratives were rejected, computed from the stored attempts."""
+    rejected = [a for r in llm["rows"] for a in r["attempts"] if not a["accepted"]]
+    if not rejected:
+        return ""
+    unknown = [a for a in rejected if a.get("reason", "").startswith("unknown fields")]
+    text = f"{len(unknown)} of the {len(rejected)} rejected attempts used placeholder names that are not KPI fields"
+    if unknown:
+        first = unknown[0]["reason"].split("[", 1)[-1].split(",")[0].strip(" '\"]")
+        text += f" (for example `{{{first}}}`)"
+    tail = (", so with this model every brief fell back to the template. "
+            if llm["fell_back"] == llm["schedules"] else ". ")
+    return text + tail
+
 def _load(name: str):
     path = RES / name
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
@@ -54,7 +69,7 @@ def render() -> str:
     add = L.append
     add("# Berth allocation and quay crane assignment with disruption re-planning")
     add("")
-    add("Personal project on benchmark/generated instances; not a real terminal's data or system.")
+    add("Personal project on generated instances; not a real terminal's data or system.")
     add("")
     add("All instances here come from the documented random generator in this repository. "
         "No public benchmark set and no real port data are used (see `docs/sources.md`).")
@@ -186,7 +201,17 @@ def render() -> str:
             f"the crane loss had to be clamped to cranes already committed in {e['clamped_scenarios']} scenarios.")
     add("")
     if all(r["baseline_optimal"] for r in rep["rows"]):
-        add("Every baseline plan was proven optimal by the MIP.")
+        add("Every baseline plan was proven optimal by the MIP in the run reported here.")
+        add("")
+    rr = _load("rerun_check.json")
+    if rr:
+        line = (f"Re-run check ({rr['date']}): `{rr['command']}` was run again from the same code. "
+                + ("The summary table above came out identical. " if rr["summary_identical"] else
+                   "The summary table above came out different. "))
+        for d in rr["differences"]:
+            line += (f"The only difference: for `{d['instance']}` the field `{d['field']}` went from "
+                     f"{str(d['committed']).lower()} to {str(d['rerun']).lower()} ({d['note']}). ")
+        add(line + "Source: `results/rerun_check.json`.")
         add("")
     add("Extra cost can be negative after a delay: waiting is counted from the vessel's new arrival time, so a "
         "vessel that would have waited at anchor anyway records fewer waiting hours. Scenarios from the same "
@@ -208,7 +233,7 @@ def render() -> str:
             f"only. {llm['accepted_first_try']} narratives passed the placeholder rules at the first attempt, "
             f"{llm['accepted_after_retry']} after one retry, and {llm['fell_back']} fell back to the template. "
             f"{llm['final_check_passed']} of {llm['schedules']} final briefs passed the number check. "
-            "Source: `results/llm_brief.json`.")
+            + _llm_reasons(llm) + "Source: `results/llm_brief.json`.")
     else:
         add("No language model was run for this README. `scripts/llm_brief.py` can ask a local Ollama model "
             "for a narrative that uses placeholders only, then applies the same checks; the tests drive that path "
