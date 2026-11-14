@@ -1,0 +1,836 @@
+{
+ "rows": [
+  {
+   "alns_objective_at_penalty_1": 390.0,
+   "baseline_cost": 373,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 9,
+   "hours": 5,
+   "instance": "large_n20_s1",
+   "kind": "delay",
+   "known_at_h": 31,
+   "mip_objective_at_penalty_1": 390.0,
+   "replans": [
+    {
+     "berth_changes": 0,
+     "extra_cost": 14,
+     "optimal": true,
+     "shift_hours": 3,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 14,
+     "optimal": true,
+     "shift_hours": 3,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 14,
+     "optimal": true,
+     "shift_hours": 3,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 14,
+   "right_shift_shift_hours": 3,
+   "scenario_seed": 1
+  },
+  {
+   "alns_objective_at_penalty_1": 538.0,
+   "baseline_cost": 373,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 1,
+   "hours": 9,
+   "instance": "large_n20_s1",
+   "kind": "delay",
+   "known_at_h": 8,
+   "mip_objective_at_penalty_1": 449.0,
+   "replans": [
+    {
+     "berth_changes": 7,
+     "extra_cost": 45,
+     "optimal": true,
+     "shift_hours": 51,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 50,
+     "optimal": true,
+     "shift_hours": 26,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 50,
+     "optimal": true,
+     "shift_hours": 26,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 240,
+   "right_shift_shift_hours": 27,
+   "scenario_seed": 2
+  },
+  {
+   "alns_objective_at_penalty_1": 427.0,
+   "baseline_cost": 373,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 10,
+   "hours": 14,
+   "instance": "large_n20_s1",
+   "kind": "breakdown",
+   "known_at_h": 37,
+   "mip_objective_at_penalty_1": 427.0,
+   "replans": [
+    {
+     "berth_changes": 2,
+     "extra_cost": 52,
+     "optimal": true,
+     "shift_hours": 14,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 54,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 54,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 112,
+   "right_shift_shift_hours": 14,
+   "scenario_seed": 1
+  },
+  {
+   "alns_objective_at_penalty_1": 470.0,
+   "baseline_cost": 373,
+   "baseline_optimal": true,
+   "clamped_hours": 1,
+   "frozen_vessels": 8,
+   "hours": 20,
+   "instance": "large_n20_s1",
+   "kind": "breakdown",
+   "known_at_h": 27,
+   "mip_objective_at_penalty_1": 470.0,
+   "replans": [
+    {
+     "berth_changes": 2,
+     "extra_cost": 72,
+     "optimal": true,
+     "shift_hours": 21,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 76,
+     "optimal": true,
+     "shift_hours": 21,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 76,
+     "optimal": true,
+     "shift_hours": 21,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 192,
+   "right_shift_shift_hours": 25,
+   "scenario_seed": 2
+  },
+  {
+   "alns_objective_at_penalty_1": 36.0,
+   "baseline_cost": 16,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 0,
+   "hours": 6,
+   "instance": "large_n20_s2",
+   "kind": "delay",
+   "known_at_h": 8,
+   "mip_objective_at_penalty_1": 35.0,
+   "replans": [
+    {
+     "berth_changes": 9,
+     "extra_cost": 4,
+     "optimal": true,
+     "shift_hours": 8,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 7,
+     "optimal": true,
+     "shift_hours": 12,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 10,
+     "optimal": true,
+     "shift_hours": 10,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 25,
+   "right_shift_shift_hours": 20,
+   "scenario_seed": 1
+  },
+  {
+   "alns_objective_at_penalty_1": 37.0,
+   "baseline_cost": 16,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 15,
+   "hours": 9,
+   "instance": "large_n20_s2",
+   "kind": "delay",
+   "known_at_h": 74,
+   "mip_objective_at_penalty_1": 37.0,
+   "replans": [
+    {
+     "berth_changes": 0,
+     "extra_cost": 11,
+     "optimal": true,
+     "shift_hours": 11,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 12,
+     "optimal": true,
+     "shift_hours": 9,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 12,
+     "optimal": true,
+     "shift_hours": 9,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 21,
+   "right_shift_shift_hours": 9,
+   "scenario_seed": 2
+  },
+  {
+   "alns_objective_at_penalty_1": 16.0,
+   "baseline_cost": 16,
+   "baseline_optimal": true,
+   "clamped_hours": 3,
+   "frozen_vessels": 6,
+   "hours": 16,
+   "instance": "large_n20_s2",
+   "kind": "breakdown",
+   "known_at_h": 25,
+   "mip_objective_at_penalty_1": 16.0,
+   "replans": [
+    {
+     "berth_changes": 6,
+     "extra_cost": 0,
+     "optimal": true,
+     "shift_hours": 1,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 0,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 0,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 0,
+   "right_shift_shift_hours": 0,
+   "scenario_seed": 1
+  },
+  {
+   "alns_objective_at_penalty_1": 30.0,
+   "baseline_cost": 16,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 7,
+   "hours": 20,
+   "instance": "large_n20_s2",
+   "kind": "breakdown",
+   "known_at_h": 42,
+   "mip_objective_at_penalty_1": 30.0,
+   "replans": [
+    {
+     "berth_changes": 6,
+     "extra_cost": 4,
+     "optimal": true,
+     "shift_hours": 3,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 1,
+     "extra_cost": 8,
+     "optimal": true,
+     "shift_hours": 2,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 1,
+     "extra_cost": 8,
+     "optimal": true,
+     "shift_hours": 2,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 40,
+   "right_shift_shift_hours": 11,
+   "scenario_seed": 2
+  },
+  {
+   "alns_objective_at_penalty_1": 314.0,
+   "baseline_cost": 244,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 5,
+   "hours": 11,
+   "instance": "large_n20_s3",
+   "kind": "delay",
+   "known_at_h": 23,
+   "mip_objective_at_penalty_1": 302.0,
+   "replans": [
+    {
+     "berth_changes": 1,
+     "extra_cost": 32,
+     "optimal": true,
+     "shift_hours": 22,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 1,
+     "extra_cost": 32,
+     "optimal": true,
+     "shift_hours": 22,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 1,
+     "extra_cost": 34,
+     "optimal": true,
+     "shift_hours": 21,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 303,
+   "right_shift_shift_hours": 50,
+   "scenario_seed": 1
+  },
+  {
+   "alns_objective_at_penalty_1": 236.0,
+   "baseline_cost": 244,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 15,
+   "hours": 8,
+   "instance": "large_n20_s3",
+   "kind": "delay",
+   "known_at_h": 67,
+   "mip_objective_at_penalty_1": 236.0,
+   "replans": [
+    {
+     "berth_changes": 0,
+     "extra_cost": -8,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": -8,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": -8,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": -8,
+   "right_shift_shift_hours": 0,
+   "scenario_seed": 2
+  },
+  {
+   "alns_objective_at_penalty_1": 346.0,
+   "baseline_cost": 244,
+   "baseline_optimal": true,
+   "clamped_hours": 9,
+   "frozen_vessels": 8,
+   "hours": 22,
+   "instance": "large_n20_s3",
+   "kind": "breakdown",
+   "known_at_h": 30,
+   "mip_objective_at_penalty_1": 306.0,
+   "replans": [
+    {
+     "berth_changes": 3,
+     "extra_cost": 31,
+     "optimal": true,
+     "shift_hours": 52,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 49,
+     "optimal": true,
+     "shift_hours": 13,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 49,
+     "optimal": true,
+     "shift_hours": 13,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 272,
+   "right_shift_shift_hours": 43,
+   "scenario_seed": 1
+  },
+  {
+   "alns_objective_at_penalty_1": 258.0,
+   "baseline_cost": 244,
+   "baseline_optimal": true,
+   "clamped_hours": 9,
+   "frozen_vessels": 11,
+   "hours": 19,
+   "instance": "large_n20_s3",
+   "kind": "breakdown",
+   "known_at_h": 43,
+   "mip_objective_at_penalty_1": 258.0,
+   "replans": [
+    {
+     "berth_changes": 2,
+     "extra_cost": 8,
+     "optimal": true,
+     "shift_hours": 27,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 12,
+     "optimal": true,
+     "shift_hours": 2,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 12,
+     "optimal": true,
+     "shift_hours": 2,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 12,
+   "right_shift_shift_hours": 2,
+   "scenario_seed": 2
+  },
+  {
+   "alns_objective_at_penalty_1": 1027.0,
+   "baseline_cost": 1048,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 5,
+   "hours": 7,
+   "instance": "large_n20_s4",
+   "kind": "delay",
+   "known_at_h": 13,
+   "mip_objective_at_penalty_1": 1027.0,
+   "replans": [
+    {
+     "berth_changes": 0,
+     "extra_cost": -21,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": -21,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": -21,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": -21,
+   "right_shift_shift_hours": 0,
+   "scenario_seed": 1
+  },
+  {
+   "alns_objective_at_penalty_1": 1084.0,
+   "baseline_cost": 1048,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 13,
+   "hours": 4,
+   "instance": "large_n20_s4",
+   "kind": "delay",
+   "known_at_h": 45,
+   "mip_objective_at_penalty_1": 1084.0,
+   "replans": [
+    {
+     "berth_changes": 3,
+     "extra_cost": 14,
+     "optimal": true,
+     "shift_hours": 16,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 28,
+     "optimal": true,
+     "shift_hours": 8,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 28,
+     "optimal": true,
+     "shift_hours": 8,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 28,
+   "right_shift_shift_hours": 8,
+   "scenario_seed": 2
+  },
+  {
+   "alns_objective_at_penalty_1": 1248.0,
+   "baseline_cost": 1048,
+   "baseline_optimal": true,
+   "clamped_hours": 3,
+   "frozen_vessels": 9,
+   "hours": 17,
+   "instance": "large_n20_s4",
+   "kind": "breakdown",
+   "known_at_h": 28,
+   "mip_objective_at_penalty_1": 1188.0,
+   "replans": [
+    {
+     "berth_changes": 4,
+     "extra_cost": 99,
+     "optimal": true,
+     "shift_hours": 46,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 2,
+     "extra_cost": 115,
+     "optimal": true,
+     "shift_hours": 17,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 140,
+     "optimal": true,
+     "shift_hours": 15,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 299,
+   "right_shift_shift_hours": 52,
+   "scenario_seed": 1
+  },
+  {
+   "alns_objective_at_penalty_1": 1135.0,
+   "baseline_cost": 1048,
+   "baseline_optimal": true,
+   "clamped_hours": 4,
+   "frozen_vessels": 11,
+   "hours": 13,
+   "instance": "large_n20_s4",
+   "kind": "breakdown",
+   "known_at_h": 34,
+   "mip_objective_at_penalty_1": 1126.0,
+   "replans": [
+    {
+     "berth_changes": 3,
+     "extra_cost": 44,
+     "optimal": true,
+     "shift_hours": 43,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 2,
+     "extra_cost": 45,
+     "optimal": true,
+     "shift_hours": 25,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 1,
+     "extra_cost": 69,
+     "optimal": true,
+     "shift_hours": 14,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 175,
+   "right_shift_shift_hours": 30,
+   "scenario_seed": 2
+  },
+  {
+   "alns_objective_at_penalty_1": 69.0,
+   "baseline_cost": 15,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 12,
+   "hours": 9,
+   "instance": "large_n20_s5",
+   "kind": "delay",
+   "known_at_h": 55,
+   "mip_objective_at_penalty_1": 69.0,
+   "replans": [
+    {
+     "berth_changes": 3,
+     "extra_cost": 40,
+     "optimal": true,
+     "shift_hours": 15,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 45,
+     "optimal": true,
+     "shift_hours": 9,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 45,
+     "optimal": true,
+     "shift_hours": 9,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 45,
+   "right_shift_shift_hours": 9,
+   "scenario_seed": 1
+  },
+  {
+   "alns_objective_at_penalty_1": 27.0,
+   "baseline_cost": 15,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 10,
+   "hours": 5,
+   "instance": "large_n20_s5",
+   "kind": "delay",
+   "known_at_h": 45,
+   "mip_objective_at_penalty_1": 27.0,
+   "replans": [
+    {
+     "berth_changes": 1,
+     "extra_cost": 4,
+     "optimal": true,
+     "shift_hours": 10,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 5,
+     "optimal": true,
+     "shift_hours": 7,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 5,
+     "optimal": true,
+     "shift_hours": 7,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 5,
+   "right_shift_shift_hours": 7,
+   "scenario_seed": 2
+  },
+  {
+   "alns_objective_at_penalty_1": 15.0,
+   "baseline_cost": 15,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 10,
+   "hours": 20,
+   "instance": "large_n20_s5",
+   "kind": "breakdown",
+   "known_at_h": 47,
+   "mip_objective_at_penalty_1": 15.0,
+   "replans": [
+    {
+     "berth_changes": 4,
+     "extra_cost": 0,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 0,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 0,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 0,
+   "right_shift_shift_hours": 0,
+   "scenario_seed": 1
+  },
+  {
+   "alns_objective_at_penalty_1": 15.0,
+   "baseline_cost": 15,
+   "baseline_optimal": true,
+   "clamped_hours": 0,
+   "frozen_vessels": 10,
+   "hours": 14,
+   "instance": "large_n20_s5",
+   "kind": "breakdown",
+   "known_at_h": 43,
+   "mip_objective_at_penalty_1": 15.0,
+   "replans": [
+    {
+     "berth_changes": 4,
+     "extra_cost": 0,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 0
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 0,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 1
+    },
+    {
+     "berth_changes": 0,
+     "extra_cost": 0,
+     "optimal": true,
+     "shift_hours": 0,
+     "shift_penalty": 3
+    }
+   ],
+   "right_shift_extra_cost": 0,
+   "right_shift_shift_hours": 0,
+   "scenario_seed": 2
+  }
+ ],
+ "summary": [
+  {
+   "alns_matches_mip_at_penalty_1": 7,
+   "by_penalty": [
+    {
+     "all_optimal": true,
+     "berth_changes_mean": 2.4,
+     "extra_cost_ci_half": 14.8,
+     "extra_cost_mean": 13.5,
+     "shift_hours_mean": 13.6,
+     "shift_penalty": 0
+    },
+    {
+     "all_optimal": true,
+     "berth_changes_mean": 0.1,
+     "extra_cost_ci_half": 16.1,
+     "extra_cost_mean": 16.4,
+     "shift_hours_mean": 9.6,
+     "shift_penalty": 1
+    },
+    {
+     "all_optimal": true,
+     "berth_changes_mean": 0.1,
+     "extra_cost_ci_half": 16.1,
+     "extra_cost_mean": 16.9,
+     "shift_hours_mean": 9.3,
+     "shift_penalty": 3
+    }
+   ],
+   "clamped_scenarios": 0,
+   "kind": "delay",
+   "right_shift_extra_cost_ci_half": 79.6,
+   "right_shift_extra_cost_mean": 65.2,
+   "right_shift_shift_hours_mean": 13.3,
+   "scenarios": 10
+  },
+  {
+   "alns_matches_mip_at_penalty_1": 7,
+   "by_penalty": [
+    {
+     "all_optimal": true,
+     "berth_changes_mean": 3.6,
+     "extra_cost_ci_half": 25.1,
+     "extra_cost_mean": 31.0,
+     "shift_hours_mean": 20.7,
+     "shift_penalty": 0
+    },
+    {
+     "all_optimal": true,
+     "berth_changes_mean": 0.5,
+     "extra_cost_ci_half": 27.9,
+     "extra_cost_mean": 35.9,
+     "shift_hours_mean": 8.0,
+     "shift_penalty": 1
+    },
+    {
+     "all_optimal": true,
+     "berth_changes_mean": 0.2,
+     "extra_cost_ci_half": 32.9,
+     "extra_cost_mean": 40.8,
+     "shift_hours_mean": 6.7,
+     "shift_penalty": 3
+    }
+   ],
+   "clamped_scenarios": 6,
+   "kind": "breakdown",
+   "right_shift_extra_cost_ci_half": 83.9,
+   "right_shift_extra_cost_mean": 110.2,
+   "right_shift_shift_hours_mean": 17.7,
+   "scenarios": 10
+  }
+ ]
+}

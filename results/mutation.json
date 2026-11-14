@@ -1,0 +1,252 @@
+{
+ "control_killed": true,
+ "first_run_killed": 33,
+ "first_run_survivors": [
+  "earlier starts rewarded",
+  "ALNS moves frozen vessels",
+  "greedy insert takes worst option",
+  "right-shift may start earlier",
+  "re-plan ignores the current time",
+  "unknown vessels in brief accepted"
+ ],
+ "first_run_total": 39,
+ "killed": 39,
+ "mutants": [
+  {
+   "bug": "no crane interference",
+   "file": "src/bcap/core.py",
+   "id": 1,
+   "killed": true
+  },
+  {
+   "bug": "berth length off by one",
+   "file": "src/bcap/core.py",
+   "id": 2,
+   "killed": true
+  },
+  {
+   "bug": "tardiness from start time",
+   "file": "src/bcap/core.py",
+   "id": 3,
+   "killed": true
+  },
+  {
+   "bug": "waiting cost ignores weight",
+   "file": "src/bcap/core.py",
+   "id": 4,
+   "killed": true
+  },
+  {
+   "bug": "signed berth distance",
+   "file": "src/bcap/core.py",
+   "id": 5,
+   "killed": true
+  },
+  {
+   "bug": "arrival check off by one",
+   "file": "src/bcap/core.py",
+   "id": 6,
+   "killed": true
+  },
+  {
+   "bug": "berth double-booking tolerated",
+   "file": "src/bcap/core.py",
+   "id": 7,
+   "killed": true
+  },
+  {
+   "bug": "crane capacity check off by one",
+   "file": "src/bcap/core.py",
+   "id": 8,
+   "killed": true
+  },
+  {
+   "bug": "crane check counts vessels not cranes",
+   "file": "src/bcap/core.py",
+   "id": 9,
+   "killed": true
+  },
+  {
+   "bug": "horizon off by one",
+   "file": "src/bcap/core.py",
+   "id": 10,
+   "killed": true
+  },
+  {
+   "bug": "earlier starts rewarded",
+   "file": "src/bcap/core.py",
+   "id": 11,
+   "killed": true
+  },
+  {
+   "bug": "re-plan may change the past",
+   "file": "src/bcap/core.py",
+   "id": 12,
+   "killed": true
+  },
+  {
+   "bug": "one crane too few required",
+   "file": "src/bcap/core.py",
+   "id": 13,
+   "killed": true
+  },
+  {
+   "bug": "removed vessel keeps cranes",
+   "file": "src/bcap/core.py",
+   "id": 14,
+   "killed": true
+  },
+  {
+   "bug": "every vessel counted late",
+   "file": "src/bcap/core.py",
+   "id": 15,
+   "killed": true
+  },
+  {
+   "bug": "occupancy per berth dropped",
+   "file": "src/bcap/core.py",
+   "id": 16,
+   "killed": true
+  },
+  {
+   "bug": "FCFS order reversed",
+   "file": "src/bcap/heuristics.py",
+   "id": 17,
+   "killed": true
+  },
+  {
+   "bug": "ALNS moves frozen vessels",
+   "file": "src/bcap/heuristics.py",
+   "id": 18,
+   "killed": true
+  },
+  {
+   "bug": "ALNS keeps worse as best",
+   "file": "src/bcap/heuristics.py",
+   "id": 19,
+   "killed": true
+  },
+  {
+   "bug": "greedy insert takes worst option",
+   "file": "src/bcap/heuristics.py",
+   "id": 20,
+   "killed": true
+  },
+  {
+   "bug": "MIP crane rows count vessels",
+   "file": "src/bcap/mip.py",
+   "id": 21,
+   "killed": true
+  },
+  {
+   "bug": "MIP may skip vessels",
+   "file": "src/bcap/mip.py",
+   "id": 22,
+   "killed": true
+  },
+  {
+   "bug": "MIP frees berth an hour early",
+   "file": "src/bcap/mip.py",
+   "id": 23,
+   "killed": true
+  },
+  {
+   "bug": "MIP allows two vessels per berth",
+   "file": "src/bcap/mip.py",
+   "id": 24,
+   "killed": true
+  },
+  {
+   "bug": "frozen set off by one",
+   "file": "src/bcap/replan.py",
+   "id": 25,
+   "killed": true
+  },
+  {
+   "bug": "delay applied backwards",
+   "file": "src/bcap/replan.py",
+   "id": 26,
+   "killed": true
+  },
+  {
+   "bug": "breakdown clamp removed",
+   "file": "src/bcap/replan.py",
+   "id": 27,
+   "killed": true
+  },
+  {
+   "bug": "right-shift may start earlier",
+   "file": "src/bcap/replan.py",
+   "id": 28,
+   "killed": true
+  },
+  {
+   "bug": "berth changes inverted",
+   "file": "src/bcap/replan.py",
+   "id": 29,
+   "killed": true
+  },
+  {
+   "bug": "re-plan ignores the current time",
+   "file": "src/bcap/replan.py",
+   "id": 30,
+   "killed": true
+  },
+  {
+   "bug": "delay range widened",
+   "file": "src/bcap/replan.py",
+   "id": 31,
+   "killed": true
+  },
+  {
+   "bug": "breakdown lasts an hour longer",
+   "file": "src/bcap/replan.py",
+   "id": 32,
+   "killed": true
+  },
+  {
+   "bug": "narrative numbers unchecked",
+   "file": "src/bcap/brief.py",
+   "id": 33,
+   "killed": true
+  },
+  {
+   "bug": "plan lines not compared",
+   "file": "src/bcap/brief.py",
+   "id": 34,
+   "killed": true
+  },
+  {
+   "bug": "literal digits allowed",
+   "file": "src/bcap/brief.py",
+   "id": 35,
+   "killed": true
+  },
+  {
+   "bug": "berth label off by one",
+   "file": "src/bcap/brief.py",
+   "id": 36,
+   "killed": true
+  },
+  {
+   "bug": "unknown vessels in brief accepted",
+   "file": "src/bcap/brief.py",
+   "id": 37,
+   "killed": true
+  },
+  {
+   "bug": "due time from slowest handling",
+   "file": "src/bcap/generator.py",
+   "id": 38,
+   "killed": true
+  },
+  {
+   "bug": "arrivals evenly spaced",
+   "file": "src/bcap/generator.py",
+   "id": 39,
+   "killed": true
+  }
+ ],
+ "survivors": [],
+ "total": 39
+}

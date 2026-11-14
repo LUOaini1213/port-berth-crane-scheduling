@@ -1,0 +1,155 @@
+{
+ "alns_iterations": 6000,
+ "alns_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "confidence_level_pct": 95,
+ "cost": {
+  "interference_exponent": 0.9,
+  "late_per_weighted_hour": 3,
+  "per_berth_of_distance": 2,
+  "wait_per_weighted_hour": 1
+ },
+ "disruption": {
+  "breakdown_hours": [
+   12,
+   24
+  ],
+  "cranes_lost": 1,
+  "delay_hours": [
+   4,
+   12
+  ],
+  "notice_hours": 4
+ },
+ "generator": {
+  "classes": [
+   {
+    "cranes": [
+     1,
+     2
+    ],
+    "length_m": [
+     100,
+     190
+    ],
+    "name": "feeder",
+    "share_pct": 50,
+    "weight": 1,
+    "workload_crane_hours": [
+     6,
+     14
+    ]
+   },
+   {
+    "cranes": [
+     1,
+     3
+    ],
+    "length_m": [
+     200,
+     290
+    ],
+    "name": "medium",
+    "share_pct": 30,
+    "weight": 2,
+    "workload_crane_hours": [
+     15,
+     30
+    ]
+   },
+   {
+    "cranes": [
+     2,
+     4
+    ],
+    "length_m": [
+     300,
+     390
+    ],
+    "name": "large",
+    "share_pct": 20,
+    "weight": 3,
+    "workload_crane_hours": [
+     30,
+     54
+    ]
+   }
+  ],
+  "due_slack_range": [
+   1.3,
+   2.0
+  ],
+  "terminals": {
+   "large": {
+    "berth_lengths_m": [
+     200,
+     300,
+     400,
+     400
+    ],
+    "cranes": 7
+   },
+   "small": {
+    "berth_lengths_m": [
+     200,
+     300,
+     400
+    ],
+    "cranes": 5
+   }
+  }
+ },
+ "groups": [
+  {
+   "group": "small",
+   "sizes": [
+    8,
+    10,
+    12
+   ],
+   "terminal": "small"
+  },
+  {
+   "group": "large",
+   "sizes": [
+    20,
+    40
+   ],
+   "terminal": "large"
+  }
+ ],
+ "instance_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "load_factor": 0.8,
+ "mip_time_limit_s": 120,
+ "replan": {
+  "berth_change_hours": 4,
+  "kinds": [
+   "delay",
+   "breakdown"
+  ],
+  "mip_time_limit_s": 60,
+  "scenario_seeds": [
+   1,
+   2
+  ],
+  "shift_penalties": [
+   0,
+   1,
+   3
+  ],
+  "size": 20,
+  "terminal": "large"
+ },
+ "workers": 4
+}

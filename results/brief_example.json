@@ -1,0 +1,47 @@
+{
+ "instance": "small_n08_s1",
+ "schedule": {
+  "0": [
+   1,
+   9,
+   2
+  ],
+  "1": [
+   1,
+   17,
+   3
+  ],
+  "2": [
+   1,
+   27,
+   2
+  ],
+  "3": [
+   2,
+   17,
+   2
+  ],
+  "4": [
+   1,
+   23,
+   2
+  ],
+  "5": [
+   0,
+   23,
+   1
+  ],
+  "6": [
+   2,
+   41,
+   4
+  ],
+  "7": [
+   0,
+   33,
+   1
+  ]
+ },
+ "solver": "mip",
+ "text": "This plan covers 8 vessels on 3 berths and finishes at hour 51. Vessels wait 34 hours in total before berthing. 4 vessels leave after their requested departure, 18 hours late in total. Berth occupancy is 55.6 percent and crane utilisation is 68.2 percent. The weighted plan cost is 189.\n\nBerth plan:\nV00 | berth 2 | start h9 | end h14 | 2 cranes\nV01 | berth 2 | start h17 | end h23 | 3 cranes\nV03 | berth 3 | start h17 | end h41 | 2 cranes\nV04 | berth 2 | start h23 | end h27 | 2 cranes\nV05 | berth 1 | start h23 | end h33 | 1 crane\nV02 | berth 2 | start h27 | end h41 | 2 cranes\nV07 | berth 1 | start h33 | end h45 | 1 crane\nV06 | berth 3 | start h41 | end h51 | 4 cranes\n"
+}
