@@ -62,7 +62,8 @@ def _static_reading(summary: list, rows: list) -> str:
 
 def render() -> str:
     cfg, static, rep = _load("config.json"), _load("static.json"), _load("replan.json")
-    brief, mut, llm = _load("brief_example.json"), _load("mutation.json"), _load("llm_brief.json")
+    brief, mut = _load("brief_example.json"), _load("mutation.json")
+    llm_v1, llm = _load("llm_brief_v1.json"), _load("llm_brief.json")
     gen, cost, dis, rp = cfg["generator"], cfg["cost"], cfg["disruption"], cfg["replan"]
     n_inst = sum(len(g["sizes"]) for g in cfg["groups"]) * len(cfg["instance_seeds"])
     L = []
@@ -227,14 +228,52 @@ def render() -> str:
     add(brief["text"].rstrip("\n"))
     add("```")
     add("")
-    if llm:
-        add(f"Local LLM narrative (optional, Ollama `{llm['model']}`, not used in tests or CI): for "
-            f"{llm['schedules']} schedules the model was asked to write the narrative with placeholders "
-            f"only. {llm['accepted_first_try']} narratives passed the placeholder rules at the first attempt, "
-            f"{llm['accepted_after_retry']} after one retry, and {llm['fell_back']} fell back to the template. "
-            f"{llm['final_check_passed']} of {llm['schedules']} final briefs passed the number check. "
-            + _llm_reasons(llm) + "Source: `results/llm_brief.json`.")
-    else:
+    if llm_v1:
+        add(f"Local language model, first run (optional, Ollama `{llm_v1['model']}`, not used in tests or CI): "
+            f"for {llm_v1['schedules']} schedules the model was asked to write the narrative with placeholders "
+            "only, with the original prompt and only the first two rules (no digits, no unknown fields); the "
+            "retry repeated the same request at `temperature=0`. "
+            f"{llm_v1['accepted_first_try']} narratives passed at the first attempt, "
+            f"{llm_v1['accepted_after_retry']} after the retry, and {llm_v1['fell_back']} fell back to the "
+            f"template. {llm_v1['final_check_passed']} of {llm_v1['schedules']} final briefs passed the number "
+            "check. " + _llm_reasons(llm_v1) + "Source: `results/llm_brief_v1.json`.")
+        add("")
+        add("Reading those texts, and a few probe answers, showed more failure kinds that the first two rules "
+            "cannot see: numbers written as words, invented vessel and carrier names, and a field put where a "
+            "different quantity belongs (a makespan filled with the late hours). Three rules were then added to "
+            "`fill` and `check_brief`: no number words, no capitalised names inside a sentence, and every field "
+            "within eight words before or three words after a word that names it. The prompt now states these "
+            "rules, a retry passes the rejection reason back to the model at `temperature=0.7`, and an option "
+            "constrains decoding with a JSON schema whose pattern allows no digits and no unknown fields. All of "
+            "this was designed after seeing the first run, so the table below is a second round, not a blind "
+            "result. Each configuration was run once.")
+        add("")
+    if llm and llm.get("runs"):
+        add("| Model | Decoding | Passed at first try | Passed after retry | Fell back to template "
+            "| Final check passed | Rejection reasons (attempts) |")
+        add("|---|---|---|---|---|---|---|")
+        for r in llm["runs"]:
+            reasons = "; ".join(f"{k}: {v}" for k, v in sorted(r["rejection_reasons"].items(),
+                                                                key=lambda kv: (-kv[1], kv[0]))) or "none"
+            add(f"| `{r['model']}` | {r['decoding']} | {r['accepted_first_try']} of {r['schedules']} | "
+                f"{r['accepted_after_retry']} | {r['fell_back']} | {r['final_check_passed']} of "
+                f"{r['schedules']} | {reasons} |")
+        add("")
+        for r in llm["runs"]:
+            a = r.get("audit") or {}
+            if a.get("accepted"):
+                add("")
+                add(f"Reading the {a['accepted']} accepted narratives of `{r['model']}` ({r['decoding']}) after the "
+                    f"run: {a['calls_a_total_an_average']} of them call a total an average (for example \"average wait "
+                    "times\" for the total waiting hours). No rule catches this, so passing the rules does not make a "
+                    "narrative correct. The count is now computed by `audit` in `scripts/llm_brief.py`.")
+        add("")
+        add("The field-position rule also rejects some acceptable sentences: a narrative that wrote that the late "
+            "vessels \"are expected to contribute\" the late hours was rejected because no word naming late vessels "
+            "sits close enough to the field. The template therefore stays the default brief; a model narrative "
+            "would need a person or a stronger check before use. Every final brief is either an accepted narrative "
+            "or the template, and both are checked. Source: `results/llm_brief.json`.")
+    if not llm_v1 and not llm:
         add("No language model was run for this README. `scripts/llm_brief.py` can ask a local Ollama model "
             "for a narrative that uses placeholders only, then applies the same checks; the tests drive that path "
             "with a fake model, and CI never needs a model.")
@@ -250,7 +289,10 @@ def render() -> str:
             "whole suite in a scratch copy. Before scoring, the harness plants a control bug (every plan costs the "
             "same constant) and stops if the suite does not fail on it. "
             f"First run: {mut['first_run_killed']} of {mut['first_run_total']} killed. After adding tests aimed at "
-            f"the survivors: {mut['killed']} of {mut['total']} killed. Source: `results/mutation.json`.")
+            "the survivors"
+            + (f", and {mut['total'] - mut['first_run_total']} more bugs for the stricter brief rules"
+               if mut["total"] > mut["first_run_total"] else "")
+            + f": {mut['killed']} of {mut['total']} killed. Source: `results/mutation.json`.")
         if mut["survivors"]:
             add("")
             add("Still surviving: " + "; ".join(mut["survivors"]) + ".")
@@ -285,7 +327,9 @@ def render() -> str:
     add("- Time-limited MIP rows depend on machine speed and load; the experiments ran on one machine while other "
         "jobs were running.")
     add("- Confidence intervals rest on few instances per size and are wide.")
-    add("- The brief check proves numbers are schedule values; it does not judge the wording.")
+    add("- The brief rules are heuristics: they reject numbers that are not schedule values, number words, "
+        "capitalised names inside a sentence and fields far from a word naming them; they do not prove the "
+        "wording is right.")
     add("")
     add("## Sources and licence")
     add("")

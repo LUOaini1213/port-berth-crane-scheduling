@@ -10,7 +10,7 @@
   "unknown vessels in brief accepted"
  ],
  "first_run_total": 39,
- "killed": 39,
+ "killed": 49,
  "mutants": [
   {
    "bug": "no crane interference",
@@ -245,8 +245,68 @@
    "file": "src/bcap/generator.py",
    "id": 39,
    "killed": true
+  },
+  {
+   "bug": "number words allowed in a narrative",
+   "file": "src/bcap/brief.py",
+   "id": 40,
+   "killed": true
+  },
+  {
+   "bug": "invented names allowed in a narrative",
+   "file": "src/bcap/brief.py",
+   "id": 41,
+   "killed": true
+  },
+  {
+   "bug": "fields accepted anywhere",
+   "file": "src/bcap/brief.py",
+   "id": 42,
+   "killed": true
+  },
+  {
+   "bug": "anchor window widened",
+   "file": "src/bcap/brief.py",
+   "id": 43,
+   "killed": true
+  },
+  {
+   "bug": "acronyms counted as names",
+   "file": "src/bcap/brief.py",
+   "id": 44,
+   "killed": true
+  },
+  {
+   "bug": "schema allows any field name",
+   "file": "src/bcap/brief.py",
+   "id": 45,
+   "killed": true
+  },
+  {
+   "bug": "final check ignores number words",
+   "file": "src/bcap/brief.py",
+   "id": 46,
+   "killed": true
+  },
+  {
+   "bug": "final check ignores names",
+   "file": "src/bcap/brief.py",
+   "id": 47,
+   "killed": true
+  },
+  {
+   "bug": "retry gets no rejection reason",
+   "file": "scripts/llm_brief.py",
+   "id": 48,
+   "killed": true
+  },
+  {
+   "bug": "audit reads the plan lines too",
+   "file": "scripts/llm_brief.py",
+   "id": 49,
+   "killed": true
   }
  ],
  "survivors": [],
- "total": 39
+ "total": 49
 }

@@ -2,7 +2,14 @@ from dataclasses import replace
 
 import pytest
 
-from bcap.brief import PLAN_HEADER, check_brief, fill, kpi_values, plan_lines, template_brief
+import io
+import json
+import re
+import urllib.request
+
+from bcap import brief as brief_mod
+from bcap.brief import (PLAN_HEADER, check_brief, fill, kpi_values, misplaced_fields, narrative_schema,
+                        number_words, plan_lines, stray_names, template_brief)
 from bcap.core import CostModel, evaluate, violations
 from bcap.replan import (Disruption, apply_disruption, random_disruption, replan, right_shift,
                          stability)
@@ -172,15 +179,98 @@ def test_llm_brief_path_with_fake_model_retries_then_falls_back():
     mod = _llm_script()
     inst = tiny()
     replies = {0: "Vessels wait 3 hours.", 1: "Vessels wait {wait_hours} hours at cost {cost}."}
-    ok = mod.brief_row(inst, BASE, lambda i, s, seed: replies[seed])
+    seen = []
+
+    def narrator(i, s, attempt, feedback):
+        seen.append(feedback)
+        return replies[attempt]
+
+    ok = mod.brief_row(inst, BASE, narrator)
     assert [a["accepted"] for a in ok["attempts"]] == [False, True] and not ok["fell_back"]
     assert ok["final_check_errors"] == [] and "wait 3 hours at cost 36." in ok["final_text"]
-    bad = mod.brief_row(inst, BASE, lambda i, s, seed: "Cost {costs}.")
+    assert seen == [None, "narrative contains a literal digit"]          # the reason goes back to the model
+    bad = mod.brief_row(inst, BASE, lambda i, s, attempt, feedback: "Cost {costs}.")
     assert bad["fell_back"] and bad["final_text"] == template_brief(inst, BASE)
-    first = mod.brief_row(inst, BASE, lambda i, s, seed: "Makespan {makespan} h.")
-    summary = mod.summarise("fake", [ok, bad, first])
+    first = mod.brief_row(inst, BASE, lambda i, s, attempt, feedback: "Makespan {makespan} h.")
+    summary = mod.summarise("fake", [ok, bad, first], "constrained")
     assert (summary["accepted_first_try"], summary["accepted_after_retry"], summary["fell_back"],
             summary["final_check_passed"]) == (1, 1, 1, 3)
+    assert summary["decoding"] == "constrained"
+    assert summary["rejection_reasons"] == {"narrative contains a literal digit": 1, "unknown fields": 2}
+
+
+def test_audit_counts_totals_called_averages():
+    mod = _llm_script()
+    rows = [{"fell_back": False, "final_text": "Average wait times are 3 hours.\n\nBerth plan:\nV00"},
+            {"fell_back": False, "final_text": "Vessels wait 3 hours in total.\n\nBerth plan:\naverage"},
+            {"fell_back": True, "final_text": "The mean cost is 36.\n\nBerth plan:\n"}]
+    assert mod.audit(rows) == {"accepted": 2, "calls_a_total_an_average": 1}
+
+
+@pytest.mark.parametrize("bad, kind", [
+    ("Three vessels wait {wait_hours} hours.", "number words"),
+    ("Vessels wait {wait_hours} hours, half of them at night.", "number words"),
+    ("Vessels such as Ocean Breeze wait {wait_hours} hours.", "names not in the schedule"),
+    ("The plan for MSC Aurora has crane utilisation of {crane_utilisation_pct} percent.", "names not"),
+    ("The makespan is {late_hours} hours.", "field not next to a matching word"),
+    ("At berths {berth_occupancy_pct} is high.", "field not next to a matching word"),
+])
+def test_fill_rejects_number_words_names_and_misplaced_fields(bad, kind):
+    with pytest.raises(ValueError, match=kind):
+        fill(bad, tiny(), BASE)
+
+
+def test_stricter_rules_accept_plain_sentences():
+    inst = tiny()
+    ok = ("Vessels wait {wait_hours} hours before berthing. The last vessel finishes at hour {makespan}. "
+          "Berth occupancy is {berth_occupancy_pct} percent.\nThe weighted cost is {cost}.")
+    assert "finishes at hour 7" in fill(ok, inst, BASE)
+    assert number_words(ok) == [] and stray_names(ok) == [] and misplaced_fields(ok) == []
+    assert stray_names("Here is the plan.\nToday all goes well. KPI and ETA are fine.") == []
+    assert misplaced_fields("{late_vessels} vessels leave after their requested departure.") == []
+    assert misplaced_fields("Cost {cost} and delay {late_hours}.") == []
+    assert misplaced_fields("{cost} " + "x " * 9 + "cost") == ["cost"]          # anchor beyond the window
+
+
+def test_check_brief_flags_number_words_and_names_in_the_final_text():
+    inst = tiny()
+    text = template_brief(inst, BASE)
+    assert check_brief(text.replace("This plan covers 3 vessels", "This plan covers three vessels"),
+                       inst, BASE) == ["number word 'three' in the narrative"]
+    assert check_brief(text.replace("The weighted plan cost", "The Aurora plan cost"), inst, BASE) == [
+        "name 'Aurora' in the narrative is not part of the schedule"]
+
+
+def test_constrained_schema_allows_only_known_fields_and_no_digits():
+    schema = narrative_schema(kpi_values(tiny(), BASE))
+    assert schema["required"] == ["narrative"]
+    pattern = re.compile(schema["properties"]["narrative"]["pattern"])
+    assert pattern.match("Vessels wait {wait_hours} hours; cost {cost}.")
+    for bad in ("Vessels wait {waiting} hours.", "Vessels wait 3 hours.", "Cost {cost", "", "{}"):
+        assert not pattern.match(bad)
+
+
+def test_ollama_request_carries_schema_think_and_feedback(monkeypatch):
+    sent = {}
+
+    def fake_urlopen(req, timeout):
+        sent.update(json.loads(req.data.decode("utf-8")))
+        reply = json.dumps({"narrative": "Vessels wait {wait_hours} hours."})
+        return io.BytesIO(json.dumps({"response": reply}).encode("utf-8"))
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    out = brief_mod.ollama_narrative(tiny(), BASE, "fake-model", constrained=True, think=False,
+                                     feedback="number words: ['three']", temperature=0.7, seed=1)
+    assert out == "Vessels wait {wait_hours} hours."
+    assert sent["format"] == narrative_schema(kpi_values(tiny(), BASE)) and sent["think"] is False
+    assert "rejected (number words: ['three'])" in sent["prompt"] and sent["prompt"].endswith("key, narrative.")
+    assert sent["options"] == {"temperature": 0.7, "seed": 1}
+    sent.clear()
+    monkeypatch.setattr(urllib.request, "urlopen",
+                        lambda req, timeout: (sent.update(json.loads(req.data.decode("utf-8"))) or
+                                              io.BytesIO(json.dumps({"response": " Plain text. "}).encode())))
+    assert brief_mod.ollama_narrative(tiny(), BASE, "fake-model") == "Plain text."
+    assert "format" not in sent and "think" not in sent and "rejected" not in sent["prompt"]
 
 
 LATE_V2 = {0: (0, 0, 1), 1: (1, 0, 2), 2: (0, 6, 1)}       # V2 could start at hour 4 but is planned at 6

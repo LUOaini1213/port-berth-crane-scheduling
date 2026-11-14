@@ -1,220 +1,845 @@
 {
- "accepted_after_retry": 0,
- "accepted_first_try": 0,
- "fell_back": 10,
- "final_check_passed": 10,
- "model": "gemma3:4b",
- "rows": [
+ "runs": [
   {
-   "attempts": [
+   "accepted_after_retry": 0,
+   "accepted_first_try": 0,
+   "audit": {
+    "accepted": 0,
+    "calls_a_total_an_average": 0
+   },
+   "decoding": "constrained",
+   "fell_back": 10,
+   "final_check_passed": 10,
+   "model": "gemma3:4b",
+   "rejection_reasons": {
+    "field not next to a matching word": 20
+   },
+   "rows": [
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on accommodating vessels \u2018Ocean Breeze\u2019, \u2018Sunrise Voyager\u2019, and \u2018Harbor Star\u2019 across berths {Alpha} and {Beta}. We anticipate a makespan of {high} due to vessel arrival times, potentially leading to {high} wait_hours for vessels.  Unfortunately, \u2018Sunrise Voyager\u2019 is currently showing {late_hours} of delay, and we have {late_vessels} impacting overall efficiency. Berth occupancy is projected at {moderate} percent, and crane utilization will be closely monitored to minimize cost implications.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'moderate']",
-     "seed": 0
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across berths {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially contributing {late_hours} hours of late arrival. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilization is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} utilizing berths across the terminal. We anticipate a makespan of {makespan} hours, however, vessel wait times are projected to be {wait_hours} hours. {late_vessels} vessels are expected to contribute {late_hours} late hours, which will impact crane utilisation at {crane_utilisation_pct} percent. Overall, this schedule is predicted to result in a terminal cost of {cost}.",
+       "reason": "field not next to a matching word: ['vessels', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 54. Vessels wait 41 hours in total before berthing. 4 vessels leave after their requested departure, 13 hours late in total. Berth occupancy is 45.7 percent and crane utilisation is 65.9 percent. The weighted plan cost is 198.\n\nBerth plan:\nV00 | berth 2 | start h9 | end h14 | 2 cranes\nV01 | berth 2 | start h17 | end h23 | 3 cranes\nV02 | berth 3 | start h17 | end h31 | 2 cranes\nV04 | berth 2 | start h23 | end h27 | 2 cranes\nV05 | berth 1 | start h23 | end h33 | 1 crane\nV03 | berth 3 | start h31 | end h44 | 4 cranes\nV07 | berth 2 | start h33 | end h45 | 1 crane\nV06 | berth 3 | start h44 | end h54 | 4 cranes\n",
+     "instance": "small_n08_s1",
+     "solver": "fcfs"
     },
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 1
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across berths {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially contributing {late_hours} hours of late arrival. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilization is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} utilizing berths across the terminal. We anticipate a makespan of {makespan} hours, however, vessel wait times are projected to be {wait_hours} hours. {late_vessels} vessels are expected to contribute {late_hours} late hours, which will impact crane utilisation at {crane_utilisation_pct} percent. Overall, this schedule is predicted to result in a terminal cost of {cost}.",
+       "reason": "field not next to a matching word: ['vessels', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 51. Vessels wait 34 hours in total before berthing. 4 vessels leave after their requested departure, 18 hours late in total. Berth occupancy is 55.6 percent and crane utilisation is 68.2 percent. The weighted plan cost is 189.\n\nBerth plan:\nV00 | berth 2 | start h9 | end h14 | 2 cranes\nV01 | berth 2 | start h17 | end h23 | 3 cranes\nV03 | berth 3 | start h17 | end h41 | 2 cranes\nV04 | berth 2 | start h23 | end h27 | 2 cranes\nV05 | berth 1 | start h23 | end h33 | 1 crane\nV02 | berth 2 | start h27 | end h41 | 2 cranes\nV07 | berth 1 | start h33 | end h45 | 1 crane\nV06 | berth 3 | start h41 | end h51 | 4 cranes\n",
+     "instance": "small_n08_s1",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across berths {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially contributing {late_hours} hours of late arrival. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilization is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} utilizing berths across the terminal. We anticipate a makespan of {makespan} hours, however, vessel wait times are projected to be {wait_hours} hours. {late_vessels} vessels are expected to contribute {late_hours} late hours, which will impact crane utilisation at {crane_utilisation_pct} percent. Overall, this schedule is predicted to result in a terminal cost of {cost}.",
+       "reason": "field not next to a matching word: ['vessels', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 65. Vessels wait 15 hours in total before berthing. 2 vessels leave after their requested departure, 4 hours late in total. Berth occupancy is 36.9 percent and crane utilisation is 56.3 percent. The weighted plan cost is 48.\n\nBerth plan:\nV00 | berth 3 | start h15 | end h25 | 4 cranes\nV02 | berth 1 | start h19 | end h33 | 1 crane\nV01 | berth 2 | start h25 | end h34 | 3 cranes\nV03 | berth 3 | start h25 | end h31 | 1 crane\nV04 | berth 1 | start h33 | end h39 | 2 cranes\nV05 | berth 2 | start h34 | end h42 | 2 cranes\nV06 | berth 3 | start h42 | end h57 | 4 cranes\nV07 | berth 3 | start h61 | end h65 | 2 cranes\n",
+     "instance": "small_n08_s2",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across berths {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially contributing {late_hours} hours of late arrival. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilization is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} utilizing berths across the terminal. We anticipate a makespan of {makespan} hours, however, vessel wait times are projected to be {wait_hours} hours. {late_vessels} vessels are expected to contribute {late_hours} late hours, which will impact crane utilisation at {crane_utilisation_pct} percent. Overall, this schedule is predicted to result in a terminal cost of {cost}.",
+       "reason": "field not next to a matching word: ['vessels', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 68. Vessels wait 12 hours in total before berthing. 1 vessels leave after their requested departure, 3 hours late in total. Berth occupancy is 42.6 percent and crane utilisation is 52.1 percent. The weighted plan cost is 25.\n\nBerth plan:\nV00 | berth 3 | start h15 | end h33 | 2 cranes\nV01 | berth 2 | start h17 | end h30 | 2 cranes\nV03 | berth 1 | start h21 | end h27 | 1 crane\nV02 | berth 2 | start h30 | end h38 | 2 cranes\nV04 | berth 3 | start h33 | end h39 | 2 cranes\nV05 | berth 1 | start h33 | end h47 | 1 crane\nV06 | berth 3 | start h41 | end h56 | 4 cranes\nV07 | berth 3 | start h61 | end h68 | 1 crane\n",
+     "instance": "small_n08_s2",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across berths {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially contributing {late_hours} hours of late arrival. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilization is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} utilizing berths across the terminal. We anticipate a makespan of {makespan} hours, however, vessel wait times are projected to be {wait_hours} hours. {late_vessels} vessels are expected to contribute {late_hours} late hours, which will impact crane utilisation at {crane_utilisation_pct} percent. Overall, this schedule is predicted to result in a terminal cost of {cost}.",
+       "reason": "field not next to a matching word: ['vessels', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 59. Vessels wait 17 hours in total before berthing. 1 vessels leave after their requested departure, 8 hours late in total. Berth occupancy is 45.2 percent and crane utilisation is 63.7 percent. The weighted plan cost is 98.\n\nBerth plan:\nV00 | berth 1 | start h4 | end h10 | 2 cranes\nV01 | berth 2 | start h13 | end h18 | 2 cranes\nV02 | berth 3 | start h18 | end h28 | 4 cranes\nV04 | berth 2 | start h23 | end h33 | 1 crane\nV03 | berth 3 | start h28 | end h34 | 3 cranes\nV05 | berth 3 | start h36 | end h47 | 3 cranes\nV07 | berth 2 | start h38 | end h59 | 1 crane\nV06 | berth 3 | start h47 | end h58 | 4 cranes\n",
+     "instance": "small_n08_s3",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across berths {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially contributing {late_hours} hours of late arrival. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilization is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} utilizing berths across the terminal. We anticipate a makespan of {makespan} hours, however, vessel wait times are projected to be {wait_hours} hours. {late_vessels} vessels are expected to contribute {late_hours} late hours, which will impact crane utilisation at {crane_utilisation_pct} percent. Overall, this schedule is predicted to result in a terminal cost of {cost}.",
+       "reason": "field not next to a matching word: ['vessels', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 60. Vessels wait 9 hours in total before berthing. 1 vessels leave after their requested departure, 1 hours late in total. Berth occupancy is 48.9 percent and crane utilisation is 60.0 percent. The weighted plan cost is 44.\n\nBerth plan:\nV00 | berth 1 | start h4 | end h10 | 2 cranes\nV01 | berth 2 | start h13 | end h21 | 1 crane\nV02 | berth 3 | start h16 | end h34 | 2 cranes\nV03 | berth 2 | start h23 | end h32 | 2 cranes\nV04 | berth 1 | start h23 | end h33 | 1 crane\nV05 | berth 2 | start h36 | end h51 | 2 cranes\nV07 | berth 3 | start h38 | end h46 | 3 cranes\nV06 | berth 3 | start h46 | end h60 | 3 cranes\n",
+     "instance": "small_n08_s3",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across berths {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially contributing {late_hours} hours of late arrival. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilization is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} utilizing berths across the terminal. We anticipate a makespan of {makespan} hours, however, vessel wait times are projected to be {wait_hours} hours. {late_vessels} vessels are expected to contribute {late_hours} late hours, which will impact crane utilisation at {crane_utilisation_pct} percent. Overall, this schedule is predicted to result in a terminal cost of {cost}.",
+       "reason": "field not next to a matching word: ['vessels', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 62. Vessels wait 93 hours in total before berthing. 4 vessels leave after their requested departure, 68 hours late in total. Berth occupancy is 55.4 percent and crane utilisation is 85.8 percent. The weighted plan cost is 707.\n\nBerth plan:\nV00 | berth 2 | start h1 | end h5 | 2 cranes\nV01 | berth 3 | start h9 | end h20 | 4 cranes\nV02 | berth 2 | start h9 | end h23 | 1 crane\nV03 | berth 3 | start h20 | end h33 | 4 cranes\nV05 | berth 1 | start h23 | end h36 | 1 crane\nV04 | berth 3 | start h33 | end h47 | 4 cranes\nV07 | berth 2 | start h36 | end h55 | 1 crane\nV06 | berth 3 | start h47 | end h62 | 4 cranes\n",
+     "instance": "small_n08_s4",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across berths {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially contributing {late_hours} hours of late arrival. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilization is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} utilizing berths across the terminal. We anticipate a makespan of {makespan} hours, however, vessel wait times are projected to be {wait_hours} hours. {late_vessels} vessels are expected to contribute {late_hours} late hours, which will impact crane utilisation at {crane_utilisation_pct} percent. Overall, this schedule is predicted to result in a terminal cost of {cost}.",
+       "reason": "field not next to a matching word: ['vessels', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 65. Vessels wait 78 hours in total before berthing. 5 vessels leave after their requested departure, 52 hours late in total. Berth occupancy is 54.4 percent and crane utilisation is 81.2 percent. The weighted plan cost is 662.\n\nBerth plan:\nV00 | berth 2 | start h1 | end h5 | 2 cranes\nV01 | berth 3 | start h9 | end h23 | 3 cranes\nV02 | berth 2 | start h9 | end h23 | 1 crane\nV05 | berth 1 | start h11 | end h24 | 1 crane\nV03 | berth 3 | start h23 | end h36 | 4 cranes\nV07 | berth 2 | start h24 | end h43 | 1 crane\nV04 | berth 3 | start h36 | end h50 | 4 cranes\nV06 | berth 3 | start h50 | end h65 | 4 cranes\n",
+     "instance": "small_n08_s4",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across berths {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially contributing {late_hours} hours of late arrival. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilization is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} utilizing berths across the terminal. We anticipate a makespan of {makespan} hours, however, vessel wait times are projected to be {wait_hours} hours. {late_vessels} vessels are expected to contribute {late_hours} late hours, which will impact crane utilisation at {crane_utilisation_pct} percent. Overall, this schedule is predicted to result in a terminal cost of {cost}.",
+       "reason": "field not next to a matching word: ['vessels', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 60. Vessels wait 9 hours in total before berthing. 1 vessels leave after their requested departure, 3 hours late in total. Berth occupancy is 38.3 percent and crane utilisation is 62.3 percent. The weighted plan cost is 22.\n\nBerth plan:\nV00 | berth 3 | start h7 | end h19 | 3 cranes\nV01 | berth 1 | start h10 | end h16 | 2 cranes\nV02 | berth 1 | start h16 | end h22 | 2 cranes\nV03 | berth 1 | start h24 | end h28 | 2 cranes\nV04 | berth 2 | start h25 | end h36 | 3 cranes\nV05 | berth 3 | start h36 | end h52 | 4 cranes\nV07 | berth 2 | start h50 | end h56 | 1 crane\nV06 | berth 1 | start h52 | end h60 | 2 cranes\n",
+     "instance": "small_n08_s5",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across berths {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially contributing {late_hours} hours of late arrival. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilization is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} utilizing berths across the terminal. We anticipate a makespan of {makespan} hours, however, vessel wait times are projected to be {wait_hours} hours. {late_vessels} vessels are expected to contribute {late_hours} late hours, which will impact crane utilisation at {crane_utilisation_pct} percent. Overall, this schedule is predicted to result in a terminal cost of {cost}.",
+       "reason": "field not next to a matching word: ['vessels', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 63. Vessels wait 0 hours in total before berthing. 0 vessels leave after their requested departure, 0 hours late in total. Berth occupancy is 50.3 percent and crane utilisation is 57.1 percent. The weighted plan cost is 4.\n\nBerth plan:\nV00 | berth 3 | start h7 | end h24 | 2 cranes\nV01 | berth 2 | start h10 | end h21 | 1 crane\nV02 | berth 1 | start h11 | end h17 | 2 cranes\nV03 | berth 2 | start h24 | end h28 | 2 cranes\nV04 | berth 1 | start h25 | end h41 | 2 cranes\nV05 | berth 3 | start h35 | end h56 | 3 cranes\nV06 | berth 1 | start h49 | end h63 | 1 crane\nV07 | berth 2 | start h50 | end h56 | 1 crane\n",
+     "instance": "small_n08_s5",
+     "solver": "mip"
     }
    ],
-   "fell_back": true,
-   "final_check_errors": [],
-   "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 54. Vessels wait 41 hours in total before berthing. 4 vessels leave after their requested departure, 13 hours late in total. Berth occupancy is 45.7 percent and crane utilisation is 65.9 percent. The weighted plan cost is 198.\n\nBerth plan:\nV00 | berth 2 | start h9 | end h14 | 2 cranes\nV01 | berth 2 | start h17 | end h23 | 3 cranes\nV02 | berth 3 | start h17 | end h31 | 2 cranes\nV04 | berth 2 | start h23 | end h27 | 2 cranes\nV05 | berth 1 | start h23 | end h33 | 1 crane\nV03 | berth 3 | start h31 | end h44 | 4 cranes\nV07 | berth 2 | start h33 | end h45 | 1 crane\nV06 | berth 3 | start h44 | end h54 | 4 cranes\n",
-   "instance": "small_n08_s1",
-   "solver": "fcfs"
+   "schedules": 10
   },
   {
-   "attempts": [
+   "accepted_after_retry": 0,
+   "accepted_first_try": 0,
+   "audit": {
+    "accepted": 0,
+    "calls_a_total_an_average": 0
+   },
+   "decoding": "free",
+   "fell_back": 10,
+   "final_check_passed": 10,
+   "model": "gemma3:4b",
+   "rejection_reasons": {
+    "field not next to a matching word": 20
+   },
+   "rows": [
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 0
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially incurring {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} alongside {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel waiting time, with {late_vessels} vessels potentially experiencing {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 54. Vessels wait 41 hours in total before berthing. 4 vessels leave after their requested departure, 13 hours late in total. Berth occupancy is 45.7 percent and crane utilisation is 65.9 percent. The weighted plan cost is 198.\n\nBerth plan:\nV00 | berth 2 | start h9 | end h14 | 2 cranes\nV01 | berth 2 | start h17 | end h23 | 3 cranes\nV02 | berth 3 | start h17 | end h31 | 2 cranes\nV04 | berth 2 | start h23 | end h27 | 2 cranes\nV05 | berth 1 | start h23 | end h33 | 1 crane\nV03 | berth 3 | start h31 | end h44 | 4 cranes\nV07 | berth 2 | start h33 | end h45 | 1 crane\nV06 | berth 3 | start h44 | end h54 | 4 cranes\n",
+     "instance": "small_n08_s1",
+     "solver": "fcfs"
     },
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 1
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially incurring {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} alongside {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel waiting time, with {late_vessels} vessels potentially experiencing {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 51. Vessels wait 34 hours in total before berthing. 4 vessels leave after their requested departure, 18 hours late in total. Berth occupancy is 55.6 percent and crane utilisation is 68.2 percent. The weighted plan cost is 189.\n\nBerth plan:\nV00 | berth 2 | start h9 | end h14 | 2 cranes\nV01 | berth 2 | start h17 | end h23 | 3 cranes\nV03 | berth 3 | start h17 | end h41 | 2 cranes\nV04 | berth 2 | start h23 | end h27 | 2 cranes\nV05 | berth 1 | start h23 | end h33 | 1 crane\nV02 | berth 2 | start h27 | end h41 | 2 cranes\nV07 | berth 1 | start h33 | end h45 | 1 crane\nV06 | berth 3 | start h41 | end h51 | 4 cranes\n",
+     "instance": "small_n08_s1",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially incurring {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} alongside {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel waiting time, with {late_vessels} vessels potentially experiencing {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 65. Vessels wait 15 hours in total before berthing. 2 vessels leave after their requested departure, 4 hours late in total. Berth occupancy is 36.9 percent and crane utilisation is 56.3 percent. The weighted plan cost is 48.\n\nBerth plan:\nV00 | berth 3 | start h15 | end h25 | 4 cranes\nV02 | berth 1 | start h19 | end h33 | 1 crane\nV01 | berth 2 | start h25 | end h34 | 3 cranes\nV03 | berth 3 | start h25 | end h31 | 1 crane\nV04 | berth 1 | start h33 | end h39 | 2 cranes\nV05 | berth 2 | start h34 | end h42 | 2 cranes\nV06 | berth 3 | start h42 | end h57 | 4 cranes\nV07 | berth 3 | start h61 | end h65 | 2 cranes\n",
+     "instance": "small_n08_s2",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially incurring {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} alongside {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel waiting time, with {late_vessels} vessels potentially experiencing {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 68. Vessels wait 12 hours in total before berthing. 1 vessels leave after their requested departure, 3 hours late in total. Berth occupancy is 42.6 percent and crane utilisation is 52.1 percent. The weighted plan cost is 25.\n\nBerth plan:\nV00 | berth 3 | start h15 | end h33 | 2 cranes\nV01 | berth 2 | start h17 | end h30 | 2 cranes\nV03 | berth 1 | start h21 | end h27 | 1 crane\nV02 | berth 2 | start h30 | end h38 | 2 cranes\nV04 | berth 3 | start h33 | end h39 | 2 cranes\nV05 | berth 1 | start h33 | end h47 | 1 crane\nV06 | berth 3 | start h41 | end h56 | 4 cranes\nV07 | berth 3 | start h61 | end h68 | 1 crane\n",
+     "instance": "small_n08_s2",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially incurring {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} alongside {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel waiting time, with {late_vessels} vessels potentially experiencing {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 59. Vessels wait 17 hours in total before berthing. 1 vessels leave after their requested departure, 8 hours late in total. Berth occupancy is 45.2 percent and crane utilisation is 63.7 percent. The weighted plan cost is 98.\n\nBerth plan:\nV00 | berth 1 | start h4 | end h10 | 2 cranes\nV01 | berth 2 | start h13 | end h18 | 2 cranes\nV02 | berth 3 | start h18 | end h28 | 4 cranes\nV04 | berth 2 | start h23 | end h33 | 1 crane\nV03 | berth 3 | start h28 | end h34 | 3 cranes\nV05 | berth 3 | start h36 | end h47 | 3 cranes\nV07 | berth 2 | start h38 | end h59 | 1 crane\nV06 | berth 3 | start h47 | end h58 | 4 cranes\n",
+     "instance": "small_n08_s3",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially incurring {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} alongside {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel waiting time, with {late_vessels} vessels potentially experiencing {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 60. Vessels wait 9 hours in total before berthing. 1 vessels leave after their requested departure, 1 hours late in total. Berth occupancy is 48.9 percent and crane utilisation is 60.0 percent. The weighted plan cost is 44.\n\nBerth plan:\nV00 | berth 1 | start h4 | end h10 | 2 cranes\nV01 | berth 2 | start h13 | end h21 | 1 crane\nV02 | berth 3 | start h16 | end h34 | 2 cranes\nV03 | berth 2 | start h23 | end h32 | 2 cranes\nV04 | berth 1 | start h23 | end h33 | 1 crane\nV05 | berth 2 | start h36 | end h51 | 2 cranes\nV07 | berth 3 | start h38 | end h46 | 3 cranes\nV06 | berth 3 | start h46 | end h60 | 3 cranes\n",
+     "instance": "small_n08_s3",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially incurring {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} alongside {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel waiting time, with {late_vessels} vessels potentially experiencing {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 62. Vessels wait 93 hours in total before berthing. 4 vessels leave after their requested departure, 68 hours late in total. Berth occupancy is 55.4 percent and crane utilisation is 85.8 percent. The weighted plan cost is 707.\n\nBerth plan:\nV00 | berth 2 | start h1 | end h5 | 2 cranes\nV01 | berth 3 | start h9 | end h20 | 4 cranes\nV02 | berth 2 | start h9 | end h23 | 1 crane\nV03 | berth 3 | start h20 | end h33 | 4 cranes\nV05 | berth 1 | start h23 | end h36 | 1 crane\nV04 | berth 3 | start h33 | end h47 | 4 cranes\nV07 | berth 2 | start h36 | end h55 | 1 crane\nV06 | berth 3 | start h47 | end h62 | 4 cranes\n",
+     "instance": "small_n08_s4",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially incurring {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} alongside {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel waiting time, with {late_vessels} vessels potentially experiencing {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 65. Vessels wait 78 hours in total before berthing. 5 vessels leave after their requested departure, 52 hours late in total. Berth occupancy is 54.4 percent and crane utilisation is 81.2 percent. The weighted plan cost is 662.\n\nBerth plan:\nV00 | berth 2 | start h1 | end h5 | 2 cranes\nV01 | berth 3 | start h9 | end h23 | 3 cranes\nV02 | berth 2 | start h9 | end h23 | 1 crane\nV05 | berth 1 | start h11 | end h24 | 1 crane\nV03 | berth 3 | start h23 | end h36 | 4 cranes\nV07 | berth 2 | start h24 | end h43 | 1 crane\nV04 | berth 3 | start h36 | end h50 | 4 cranes\nV06 | berth 3 | start h50 | end h65 | 4 cranes\n",
+     "instance": "small_n08_s4",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially incurring {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} alongside {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel waiting time, with {late_vessels} vessels potentially experiencing {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 60. Vessels wait 9 hours in total before berthing. 1 vessels leave after their requested departure, 3 hours late in total. Berth occupancy is 38.3 percent and crane utilisation is 62.3 percent. The weighted plan cost is 22.\n\nBerth plan:\nV00 | berth 3 | start h7 | end h19 | 3 cranes\nV01 | berth 1 | start h10 | end h16 | 2 cranes\nV02 | berth 1 | start h16 | end h22 | 2 cranes\nV03 | berth 1 | start h24 | end h28 | 2 cranes\nV04 | berth 2 | start h25 | end h36 | 3 cranes\nV05 | berth 3 | start h36 | end h52 | 4 cranes\nV07 | berth 2 | start h50 | end h56 | 1 crane\nV06 | berth 1 | start h52 | end h60 | 2 cranes\n",
+     "instance": "small_n08_s5",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan focuses on accommodating {vessels} across {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel wait time, with {late_vessels} vessels potentially incurring {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "The plan focuses on accommodating {vessels} alongside {berths} today, aiming for a makespan of {makespan} hours. We anticipate {wait_hours} hours of vessel waiting time, with {late_vessels} vessels potentially experiencing {late_hours} of delay. Berth occupancy is projected at {berth_occupancy_pct} percent, and crane utilisation is expected to be {crane_utilisation_pct} percent, impacting overall operational cost.",
+       "reason": "field not next to a matching word: ['vessels', 'berths', 'wait_hours', 'late_vessels']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 63. Vessels wait 0 hours in total before berthing. 0 vessels leave after their requested departure, 0 hours late in total. Berth occupancy is 50.3 percent and crane utilisation is 57.1 percent. The weighted plan cost is 4.\n\nBerth plan:\nV00 | berth 3 | start h7 | end h24 | 2 cranes\nV01 | berth 2 | start h10 | end h21 | 1 crane\nV02 | berth 1 | start h11 | end h17 | 2 cranes\nV03 | berth 2 | start h24 | end h28 | 2 cranes\nV04 | berth 1 | start h25 | end h41 | 2 cranes\nV05 | berth 3 | start h35 | end h56 | 3 cranes\nV06 | berth 1 | start h49 | end h63 | 1 crane\nV07 | berth 2 | start h50 | end h56 | 1 crane\n",
+     "instance": "small_n08_s5",
+     "solver": "mip"
     }
    ],
-   "fell_back": true,
-   "final_check_errors": [],
-   "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 51. Vessels wait 34 hours in total before berthing. 4 vessels leave after their requested departure, 18 hours late in total. Berth occupancy is 55.6 percent and crane utilisation is 68.2 percent. The weighted plan cost is 189.\n\nBerth plan:\nV00 | berth 2 | start h9 | end h14 | 2 cranes\nV01 | berth 2 | start h17 | end h23 | 3 cranes\nV03 | berth 3 | start h17 | end h41 | 2 cranes\nV04 | berth 2 | start h23 | end h27 | 2 cranes\nV05 | berth 1 | start h23 | end h33 | 1 crane\nV02 | berth 2 | start h27 | end h41 | 2 cranes\nV07 | berth 1 | start h33 | end h45 | 1 crane\nV06 | berth 3 | start h41 | end h51 | 4 cranes\n",
-   "instance": "small_n08_s1",
-   "solver": "mip"
+   "schedules": 10
   },
   {
-   "attempts": [
+   "accepted_after_retry": 0,
+   "accepted_first_try": 10,
+   "audit": {
+    "accepted": 10,
+    "calls_a_total_an_average": 10
+   },
+   "decoding": "constrained",
+   "fell_back": 0,
+   "final_check_passed": 10,
+   "model": "qwen3.5:4b",
+   "rejection_reasons": {},
+   "rows": [
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 0
+     "attempts": [
+      {
+       "accepted": true,
+       "attempt": 0,
+       "raw": "The plan covers {vessels} ships across {berths} berths with a total makespan of {makespan}. Average wait times are {wait_hours} hours and there are {late_vessels} late vessels totaling {late_hours} hours. Berth occupancy reaches {berth_occupancy_pct} percent while crane utilisation is at {crane_utilisation_pct} percent, resulting in a cost of {cost}."
+      }
+     ],
+     "fell_back": false,
+     "final_check_errors": [],
+     "final_text": "The plan covers 8 ships across 3 berths with a total makespan of 54. Average wait times are 41 hours and there are 4 late vessels totaling 13 hours. Berth occupancy reaches 45.7 percent while crane utilisation is at 65.9 percent, resulting in a cost of 198.\n\nBerth plan:\nV00 | berth 2 | start h9 | end h14 | 2 cranes\nV01 | berth 2 | start h17 | end h23 | 3 cranes\nV02 | berth 3 | start h17 | end h31 | 2 cranes\nV04 | berth 2 | start h23 | end h27 | 2 cranes\nV05 | berth 1 | start h23 | end h33 | 1 crane\nV03 | berth 3 | start h31 | end h44 | 4 cranes\nV07 | berth 2 | start h33 | end h45 | 1 crane\nV06 | berth 3 | start h44 | end h54 | 4 cranes\n",
+     "instance": "small_n08_s1",
+     "solver": "fcfs"
     },
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 1
+     "attempts": [
+      {
+       "accepted": true,
+       "attempt": 0,
+       "raw": "The plan covers {vessels} ships across {berths} berths with a total makespan of {makespan}. Average wait times are {wait_hours} hours and there are {late_vessels} late vessels totaling {late_hours} hours. Berth occupancy reaches {berth_occupancy_pct} percent while crane utilisation is at {crane_utilisation_pct} percent, resulting in a cost of {cost}."
+      }
+     ],
+     "fell_back": false,
+     "final_check_errors": [],
+     "final_text": "The plan covers 8 ships across 3 berths with a total makespan of 51. Average wait times are 34 hours and there are 4 late vessels totaling 18 hours. Berth occupancy reaches 55.6 percent while crane utilisation is at 68.2 percent, resulting in a cost of 189.\n\nBerth plan:\nV00 | berth 2 | start h9 | end h14 | 2 cranes\nV01 | berth 2 | start h17 | end h23 | 3 cranes\nV03 | berth 3 | start h17 | end h41 | 2 cranes\nV04 | berth 2 | start h23 | end h27 | 2 cranes\nV05 | berth 1 | start h23 | end h33 | 1 crane\nV02 | berth 2 | start h27 | end h41 | 2 cranes\nV07 | berth 1 | start h33 | end h45 | 1 crane\nV06 | berth 3 | start h41 | end h51 | 4 cranes\n",
+     "instance": "small_n08_s1",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": true,
+       "attempt": 0,
+       "raw": "The plan covers {vessels} ships across {berths} berths with a total makespan of {makespan}. Average wait times are {wait_hours} hours and there are {late_vessels} late vessels totaling {late_hours} hours. Berth occupancy reaches {berth_occupancy_pct} percent while crane utilisation is at {crane_utilisation_pct} percent, resulting in a cost of {cost}."
+      }
+     ],
+     "fell_back": false,
+     "final_check_errors": [],
+     "final_text": "The plan covers 8 ships across 3 berths with a total makespan of 65. Average wait times are 15 hours and there are 2 late vessels totaling 4 hours. Berth occupancy reaches 36.9 percent while crane utilisation is at 56.3 percent, resulting in a cost of 48.\n\nBerth plan:\nV00 | berth 3 | start h15 | end h25 | 4 cranes\nV02 | berth 1 | start h19 | end h33 | 1 crane\nV01 | berth 2 | start h25 | end h34 | 3 cranes\nV03 | berth 3 | start h25 | end h31 | 1 crane\nV04 | berth 1 | start h33 | end h39 | 2 cranes\nV05 | berth 2 | start h34 | end h42 | 2 cranes\nV06 | berth 3 | start h42 | end h57 | 4 cranes\nV07 | berth 3 | start h61 | end h65 | 2 cranes\n",
+     "instance": "small_n08_s2",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": true,
+       "attempt": 0,
+       "raw": "The plan covers {vessels} ships across {berths} berths with a total makespan of {makespan}. Average wait times are {wait_hours} hours and there are {late_vessels} late vessels totaling {late_hours} hours. Berth occupancy reaches {berth_occupancy_pct} percent while crane utilisation is at {crane_utilisation_pct} percent, resulting in a cost of {cost}."
+      }
+     ],
+     "fell_back": false,
+     "final_check_errors": [],
+     "final_text": "The plan covers 8 ships across 3 berths with a total makespan of 68. Average wait times are 12 hours and there are 1 late vessels totaling 3 hours. Berth occupancy reaches 42.6 percent while crane utilisation is at 52.1 percent, resulting in a cost of 25.\n\nBerth plan:\nV00 | berth 3 | start h15 | end h33 | 2 cranes\nV01 | berth 2 | start h17 | end h30 | 2 cranes\nV03 | berth 1 | start h21 | end h27 | 1 crane\nV02 | berth 2 | start h30 | end h38 | 2 cranes\nV04 | berth 3 | start h33 | end h39 | 2 cranes\nV05 | berth 1 | start h33 | end h47 | 1 crane\nV06 | berth 3 | start h41 | end h56 | 4 cranes\nV07 | berth 3 | start h61 | end h68 | 1 crane\n",
+     "instance": "small_n08_s2",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": true,
+       "attempt": 0,
+       "raw": "The plan covers {vessels} ships across {berths} berths with a total makespan of {makespan}. Average wait times are {wait_hours} hours and there are {late_vessels} late vessels totaling {late_hours} hours. Berth occupancy reaches {berth_occupancy_pct} percent while crane utilisation is at {crane_utilisation_pct} percent, resulting in a cost of {cost}."
+      }
+     ],
+     "fell_back": false,
+     "final_check_errors": [],
+     "final_text": "The plan covers 8 ships across 3 berths with a total makespan of 59. Average wait times are 17 hours and there are 1 late vessels totaling 8 hours. Berth occupancy reaches 45.2 percent while crane utilisation is at 63.7 percent, resulting in a cost of 98.\n\nBerth plan:\nV00 | berth 1 | start h4 | end h10 | 2 cranes\nV01 | berth 2 | start h13 | end h18 | 2 cranes\nV02 | berth 3 | start h18 | end h28 | 4 cranes\nV04 | berth 2 | start h23 | end h33 | 1 crane\nV03 | berth 3 | start h28 | end h34 | 3 cranes\nV05 | berth 3 | start h36 | end h47 | 3 cranes\nV07 | berth 2 | start h38 | end h59 | 1 crane\nV06 | berth 3 | start h47 | end h58 | 4 cranes\n",
+     "instance": "small_n08_s3",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": true,
+       "attempt": 0,
+       "raw": "The plan covers {vessels} ships across {berths} berths with a total makespan of {makespan}. Average wait times are {wait_hours} hours and there are {late_vessels} late vessels totaling {late_hours} hours. Berth occupancy reaches {berth_occupancy_pct} percent while crane utilisation is at {crane_utilisation_pct} percent, resulting in a cost of {cost}."
+      }
+     ],
+     "fell_back": false,
+     "final_check_errors": [],
+     "final_text": "The plan covers 8 ships across 3 berths with a total makespan of 60. Average wait times are 9 hours and there are 1 late vessels totaling 1 hours. Berth occupancy reaches 48.9 percent while crane utilisation is at 60.0 percent, resulting in a cost of 44.\n\nBerth plan:\nV00 | berth 1 | start h4 | end h10 | 2 cranes\nV01 | berth 2 | start h13 | end h21 | 1 crane\nV02 | berth 3 | start h16 | end h34 | 2 cranes\nV03 | berth 2 | start h23 | end h32 | 2 cranes\nV04 | berth 1 | start h23 | end h33 | 1 crane\nV05 | berth 2 | start h36 | end h51 | 2 cranes\nV07 | berth 3 | start h38 | end h46 | 3 cranes\nV06 | berth 3 | start h46 | end h60 | 3 cranes\n",
+     "instance": "small_n08_s3",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": true,
+       "attempt": 0,
+       "raw": "The plan covers {vessels} ships across {berths} berths with a total makespan of {makespan}. Average wait times are {wait_hours} hours and there are {late_vessels} late vessels totaling {late_hours} hours. Berth occupancy reaches {berth_occupancy_pct} percent while crane utilisation is at {crane_utilisation_pct} percent, resulting in a cost of {cost}."
+      }
+     ],
+     "fell_back": false,
+     "final_check_errors": [],
+     "final_text": "The plan covers 8 ships across 3 berths with a total makespan of 62. Average wait times are 93 hours and there are 4 late vessels totaling 68 hours. Berth occupancy reaches 55.4 percent while crane utilisation is at 85.8 percent, resulting in a cost of 707.\n\nBerth plan:\nV00 | berth 2 | start h1 | end h5 | 2 cranes\nV01 | berth 3 | start h9 | end h20 | 4 cranes\nV02 | berth 2 | start h9 | end h23 | 1 crane\nV03 | berth 3 | start h20 | end h33 | 4 cranes\nV05 | berth 1 | start h23 | end h36 | 1 crane\nV04 | berth 3 | start h33 | end h47 | 4 cranes\nV07 | berth 2 | start h36 | end h55 | 1 crane\nV06 | berth 3 | start h47 | end h62 | 4 cranes\n",
+     "instance": "small_n08_s4",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": true,
+       "attempt": 0,
+       "raw": "The plan covers {vessels} ships across {berths} berths with a total makespan of {makespan}. Average wait times are {wait_hours} hours and there are {late_vessels} late vessels totaling {late_hours} hours. Berth occupancy reaches {berth_occupancy_pct} percent while crane utilisation is at {crane_utilisation_pct} percent, resulting in a cost of {cost}."
+      }
+     ],
+     "fell_back": false,
+     "final_check_errors": [],
+     "final_text": "The plan covers 8 ships across 3 berths with a total makespan of 65. Average wait times are 78 hours and there are 5 late vessels totaling 52 hours. Berth occupancy reaches 54.4 percent while crane utilisation is at 81.2 percent, resulting in a cost of 662.\n\nBerth plan:\nV00 | berth 2 | start h1 | end h5 | 2 cranes\nV01 | berth 3 | start h9 | end h23 | 3 cranes\nV02 | berth 2 | start h9 | end h23 | 1 crane\nV05 | berth 1 | start h11 | end h24 | 1 crane\nV03 | berth 3 | start h23 | end h36 | 4 cranes\nV07 | berth 2 | start h24 | end h43 | 1 crane\nV04 | berth 3 | start h36 | end h50 | 4 cranes\nV06 | berth 3 | start h50 | end h65 | 4 cranes\n",
+     "instance": "small_n08_s4",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": true,
+       "attempt": 0,
+       "raw": "The plan covers {vessels} ships across {berths} berths with a total makespan of {makespan}. Average wait times are {wait_hours} hours and there are {late_vessels} late vessels totaling {late_hours} hours. Berth occupancy reaches {berth_occupancy_pct} percent while crane utilisation is at {crane_utilisation_pct} percent, resulting in a cost of {cost}."
+      }
+     ],
+     "fell_back": false,
+     "final_check_errors": [],
+     "final_text": "The plan covers 8 ships across 3 berths with a total makespan of 60. Average wait times are 9 hours and there are 1 late vessels totaling 3 hours. Berth occupancy reaches 38.3 percent while crane utilisation is at 62.3 percent, resulting in a cost of 22.\n\nBerth plan:\nV00 | berth 3 | start h7 | end h19 | 3 cranes\nV01 | berth 1 | start h10 | end h16 | 2 cranes\nV02 | berth 1 | start h16 | end h22 | 2 cranes\nV03 | berth 1 | start h24 | end h28 | 2 cranes\nV04 | berth 2 | start h25 | end h36 | 3 cranes\nV05 | berth 3 | start h36 | end h52 | 4 cranes\nV07 | berth 2 | start h50 | end h56 | 1 crane\nV06 | berth 1 | start h52 | end h60 | 2 cranes\n",
+     "instance": "small_n08_s5",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": true,
+       "attempt": 0,
+       "raw": "The plan covers {vessels} ships across {berths} berths with a total makespan of {makespan}. Average wait times are {wait_hours} hours and there are {late_vessels} late vessels totaling {late_hours} hours. Berth occupancy reaches {berth_occupancy_pct} percent while crane utilisation is at {crane_utilisation_pct} percent, resulting in a cost of {cost}."
+      }
+     ],
+     "fell_back": false,
+     "final_check_errors": [],
+     "final_text": "The plan covers 8 ships across 3 berths with a total makespan of 63. Average wait times are 0 hours and there are 0 late vessels totaling 0 hours. Berth occupancy reaches 50.3 percent while crane utilisation is at 57.1 percent, resulting in a cost of 4.\n\nBerth plan:\nV00 | berth 3 | start h7 | end h24 | 2 cranes\nV01 | berth 2 | start h10 | end h21 | 1 crane\nV02 | berth 1 | start h11 | end h17 | 2 cranes\nV03 | berth 2 | start h24 | end h28 | 2 cranes\nV04 | berth 1 | start h25 | end h41 | 2 cranes\nV05 | berth 3 | start h35 | end h56 | 3 cranes\nV06 | berth 1 | start h49 | end h63 | 1 crane\nV07 | berth 2 | start h50 | end h56 | 1 crane\n",
+     "instance": "small_n08_s5",
+     "solver": "mip"
     }
    ],
-   "fell_back": true,
-   "final_check_errors": [],
-   "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 65. Vessels wait 15 hours in total before berthing. 2 vessels leave after their requested departure, 4 hours late in total. Berth occupancy is 36.9 percent and crane utilisation is 56.3 percent. The weighted plan cost is 48.\n\nBerth plan:\nV00 | berth 3 | start h15 | end h25 | 4 cranes\nV02 | berth 1 | start h19 | end h33 | 1 crane\nV01 | berth 2 | start h25 | end h34 | 3 cranes\nV03 | berth 3 | start h25 | end h31 | 1 crane\nV04 | berth 1 | start h33 | end h39 | 2 cranes\nV05 | berth 2 | start h34 | end h42 | 2 cranes\nV06 | berth 3 | start h42 | end h57 | 4 cranes\nV07 | berth 3 | start h61 | end h65 | 2 cranes\n",
-   "instance": "small_n08_s2",
-   "solver": "fcfs"
+   "schedules": 10
   },
   {
-   "attempts": [
+   "accepted_after_retry": 0,
+   "accepted_first_try": 0,
+   "audit": {
+    "accepted": 0,
+    "calls_a_total_an_average": 0
+   },
+   "decoding": "free",
+   "fell_back": 10,
+   "final_check_passed": 10,
+   "model": "qwen3.5:4b",
+   "rejection_reasons": {
+    "field not next to a matching word": 10,
+    "number words": 10
+   },
+   "rows": [
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 0
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan covers three vessels assigned to two berths with a total makespan of twenty-four hours. Current metrics show an average wait time of {wait_hours} hours and zero late vessels recorded so far. Berth occupancy stands at {berth_occupancy_pct} percent while crane utilisation reaches {crane_utilisation_pct} percent across the yard. The projected operational cost for this shift is calculated based on these resource allocations.",
+       "reason": "number words: ['four', 'three', 'twenty', 'two', 'zero']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "Vessels require {wait_hours} hours before docking at available berths which will reach a maximum occupancy of {berth_occupancy_pct} percent during the shift. The operational makespan spans until all scheduled arrivals are processed, with potential delays resulting in {late_vessels} ships arriving {late_hours} hours past their time window. Crane utilisation will peak at {crane_utilisation_pct} percent while total cost depends on fuel and crew rates applied to every task.",
+       "reason": "field not next to a matching word: ['wait_hours']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 54. Vessels wait 41 hours in total before berthing. 4 vessels leave after their requested departure, 13 hours late in total. Berth occupancy is 45.7 percent and crane utilisation is 65.9 percent. The weighted plan cost is 198.\n\nBerth plan:\nV00 | berth 2 | start h9 | end h14 | 2 cranes\nV01 | berth 2 | start h17 | end h23 | 3 cranes\nV02 | berth 3 | start h17 | end h31 | 2 cranes\nV04 | berth 2 | start h23 | end h27 | 2 cranes\nV05 | berth 1 | start h23 | end h33 | 1 crane\nV03 | berth 3 | start h31 | end h44 | 4 cranes\nV07 | berth 2 | start h33 | end h45 | 1 crane\nV06 | berth 3 | start h44 | end h54 | 4 cranes\n",
+     "instance": "small_n08_s1",
+     "solver": "fcfs"
     },
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 1
-    }
-   ],
-   "fell_back": true,
-   "final_check_errors": [],
-   "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 68. Vessels wait 12 hours in total before berthing. 1 vessels leave after their requested departure, 3 hours late in total. Berth occupancy is 42.6 percent and crane utilisation is 52.1 percent. The weighted plan cost is 25.\n\nBerth plan:\nV00 | berth 3 | start h15 | end h33 | 2 cranes\nV01 | berth 2 | start h17 | end h30 | 2 cranes\nV03 | berth 1 | start h21 | end h27 | 1 crane\nV02 | berth 2 | start h30 | end h38 | 2 cranes\nV04 | berth 3 | start h33 | end h39 | 2 cranes\nV05 | berth 1 | start h33 | end h47 | 1 crane\nV06 | berth 3 | start h41 | end h56 | 4 cranes\nV07 | berth 3 | start h61 | end h68 | 1 crane\n",
-   "instance": "small_n08_s2",
-   "solver": "mip"
-  },
-  {
-   "attempts": [
-    {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 0
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan covers three vessels assigned to two berths with a total makespan of twenty-four hours. Current metrics show an average wait time of {wait_hours} hours and zero late vessels recorded so far. Berth occupancy stands at {berth_occupancy_pct} percent while crane utilisation reaches {crane_utilisation_pct} percent across the yard. The projected operational cost for this shift is calculated based on these resource allocations.",
+       "reason": "number words: ['four', 'three', 'twenty', 'two', 'zero']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "Vessels require {wait_hours} hours before docking at available berths which will reach a maximum occupancy of {berth_occupancy_pct} percent during the shift. The operational makespan spans until all scheduled arrivals are processed, with potential delays resulting in {late_vessels} ships arriving {late_hours} hours past their time window. Crane utilisation will peak at {crane_utilisation_pct} percent while total cost depends on fuel and crew rates applied to every task.",
+       "reason": "field not next to a matching word: ['wait_hours']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 51. Vessels wait 34 hours in total before berthing. 4 vessels leave after their requested departure, 18 hours late in total. Berth occupancy is 55.6 percent and crane utilisation is 68.2 percent. The weighted plan cost is 189.\n\nBerth plan:\nV00 | berth 2 | start h9 | end h14 | 2 cranes\nV01 | berth 2 | start h17 | end h23 | 3 cranes\nV03 | berth 3 | start h17 | end h41 | 2 cranes\nV04 | berth 2 | start h23 | end h27 | 2 cranes\nV05 | berth 1 | start h23 | end h33 | 1 crane\nV02 | berth 2 | start h27 | end h41 | 2 cranes\nV07 | berth 1 | start h33 | end h45 | 1 crane\nV06 | berth 3 | start h41 | end h51 | 4 cranes\n",
+     "instance": "small_n08_s1",
+     "solver": "mip"
     },
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 1
-    }
-   ],
-   "fell_back": true,
-   "final_check_errors": [],
-   "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 59. Vessels wait 17 hours in total before berthing. 1 vessels leave after their requested departure, 8 hours late in total. Berth occupancy is 45.2 percent and crane utilisation is 63.7 percent. The weighted plan cost is 98.\n\nBerth plan:\nV00 | berth 1 | start h4 | end h10 | 2 cranes\nV01 | berth 2 | start h13 | end h18 | 2 cranes\nV02 | berth 3 | start h18 | end h28 | 4 cranes\nV04 | berth 2 | start h23 | end h33 | 1 crane\nV03 | berth 3 | start h28 | end h34 | 3 cranes\nV05 | berth 3 | start h36 | end h47 | 3 cranes\nV07 | berth 2 | start h38 | end h59 | 1 crane\nV06 | berth 3 | start h47 | end h58 | 4 cranes\n",
-   "instance": "small_n08_s3",
-   "solver": "fcfs"
-  },
-  {
-   "attempts": [
-    {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 0
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan covers three vessels assigned to two berths with a total makespan of twenty-four hours. Current metrics show an average wait time of {wait_hours} hours and zero late vessels recorded so far. Berth occupancy stands at {berth_occupancy_pct} percent while crane utilisation reaches {crane_utilisation_pct} percent across the yard. The projected operational cost for this shift is calculated based on these resource allocations.",
+       "reason": "number words: ['four', 'three', 'twenty', 'two', 'zero']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "Vessels require {wait_hours} hours before docking at available berths which will reach a maximum occupancy of {berth_occupancy_pct} percent during the shift. The operational makespan spans until all scheduled arrivals are processed, with potential delays resulting in {late_vessels} ships arriving {late_hours} hours past their time window. Crane utilisation will peak at {crane_utilisation_pct} percent while total cost depends on fuel and crew rates applied to every task.",
+       "reason": "field not next to a matching word: ['wait_hours']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 65. Vessels wait 15 hours in total before berthing. 2 vessels leave after their requested departure, 4 hours late in total. Berth occupancy is 36.9 percent and crane utilisation is 56.3 percent. The weighted plan cost is 48.\n\nBerth plan:\nV00 | berth 3 | start h15 | end h25 | 4 cranes\nV02 | berth 1 | start h19 | end h33 | 1 crane\nV01 | berth 2 | start h25 | end h34 | 3 cranes\nV03 | berth 3 | start h25 | end h31 | 1 crane\nV04 | berth 1 | start h33 | end h39 | 2 cranes\nV05 | berth 2 | start h34 | end h42 | 2 cranes\nV06 | berth 3 | start h42 | end h57 | 4 cranes\nV07 | berth 3 | start h61 | end h65 | 2 cranes\n",
+     "instance": "small_n08_s2",
+     "solver": "fcfs"
     },
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 1
-    }
-   ],
-   "fell_back": true,
-   "final_check_errors": [],
-   "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 60. Vessels wait 9 hours in total before berthing. 1 vessels leave after their requested departure, 1 hours late in total. Berth occupancy is 48.9 percent and crane utilisation is 60.0 percent. The weighted plan cost is 44.\n\nBerth plan:\nV00 | berth 1 | start h4 | end h10 | 2 cranes\nV01 | berth 2 | start h13 | end h21 | 1 crane\nV02 | berth 3 | start h16 | end h34 | 2 cranes\nV03 | berth 2 | start h23 | end h32 | 2 cranes\nV04 | berth 1 | start h23 | end h33 | 1 crane\nV05 | berth 2 | start h36 | end h51 | 2 cranes\nV07 | berth 3 | start h38 | end h46 | 3 cranes\nV06 | berth 3 | start h46 | end h60 | 3 cranes\n",
-   "instance": "small_n08_s3",
-   "solver": "mip"
-  },
-  {
-   "attempts": [
-    {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 0
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan covers three vessels assigned to two berths with a total makespan of twenty-four hours. Current metrics show an average wait time of {wait_hours} hours and zero late vessels recorded so far. Berth occupancy stands at {berth_occupancy_pct} percent while crane utilisation reaches {crane_utilisation_pct} percent across the yard. The projected operational cost for this shift is calculated based on these resource allocations.",
+       "reason": "number words: ['four', 'three', 'twenty', 'two', 'zero']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "Vessels require {wait_hours} hours before docking at available berths which will reach a maximum occupancy of {berth_occupancy_pct} percent during the shift. The operational makespan spans until all scheduled arrivals are processed, with potential delays resulting in {late_vessels} ships arriving {late_hours} hours past their time window. Crane utilisation will peak at {crane_utilisation_pct} percent while total cost depends on fuel and crew rates applied to every task.",
+       "reason": "field not next to a matching word: ['wait_hours']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 68. Vessels wait 12 hours in total before berthing. 1 vessels leave after their requested departure, 3 hours late in total. Berth occupancy is 42.6 percent and crane utilisation is 52.1 percent. The weighted plan cost is 25.\n\nBerth plan:\nV00 | berth 3 | start h15 | end h33 | 2 cranes\nV01 | berth 2 | start h17 | end h30 | 2 cranes\nV03 | berth 1 | start h21 | end h27 | 1 crane\nV02 | berth 2 | start h30 | end h38 | 2 cranes\nV04 | berth 3 | start h33 | end h39 | 2 cranes\nV05 | berth 1 | start h33 | end h47 | 1 crane\nV06 | berth 3 | start h41 | end h56 | 4 cranes\nV07 | berth 3 | start h61 | end h68 | 1 crane\n",
+     "instance": "small_n08_s2",
+     "solver": "mip"
     },
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 1
-    }
-   ],
-   "fell_back": true,
-   "final_check_errors": [],
-   "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 62. Vessels wait 93 hours in total before berthing. 4 vessels leave after their requested departure, 68 hours late in total. Berth occupancy is 55.4 percent and crane utilisation is 85.8 percent. The weighted plan cost is 707.\n\nBerth plan:\nV00 | berth 2 | start h1 | end h5 | 2 cranes\nV01 | berth 3 | start h9 | end h20 | 4 cranes\nV02 | berth 2 | start h9 | end h23 | 1 crane\nV03 | berth 3 | start h20 | end h33 | 4 cranes\nV05 | berth 1 | start h23 | end h36 | 1 crane\nV04 | berth 3 | start h33 | end h47 | 4 cranes\nV07 | berth 2 | start h36 | end h55 | 1 crane\nV06 | berth 3 | start h47 | end h62 | 4 cranes\n",
-   "instance": "small_n08_s4",
-   "solver": "fcfs"
-  },
-  {
-   "attempts": [
-    {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 0
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan covers three vessels assigned to two berths with a total makespan of twenty-four hours. Current metrics show an average wait time of {wait_hours} hours and zero late vessels recorded so far. Berth occupancy stands at {berth_occupancy_pct} percent while crane utilisation reaches {crane_utilisation_pct} percent across the yard. The projected operational cost for this shift is calculated based on these resource allocations.",
+       "reason": "number words: ['four', 'three', 'twenty', 'two', 'zero']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "Vessels require {wait_hours} hours before docking at available berths which will reach a maximum occupancy of {berth_occupancy_pct} percent during the shift. The operational makespan spans until all scheduled arrivals are processed, with potential delays resulting in {late_vessels} ships arriving {late_hours} hours past their time window. Crane utilisation will peak at {crane_utilisation_pct} percent while total cost depends on fuel and crew rates applied to every task.",
+       "reason": "field not next to a matching word: ['wait_hours']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 59. Vessels wait 17 hours in total before berthing. 1 vessels leave after their requested departure, 8 hours late in total. Berth occupancy is 45.2 percent and crane utilisation is 63.7 percent. The weighted plan cost is 98.\n\nBerth plan:\nV00 | berth 1 | start h4 | end h10 | 2 cranes\nV01 | berth 2 | start h13 | end h18 | 2 cranes\nV02 | berth 3 | start h18 | end h28 | 4 cranes\nV04 | berth 2 | start h23 | end h33 | 1 crane\nV03 | berth 3 | start h28 | end h34 | 3 cranes\nV05 | berth 3 | start h36 | end h47 | 3 cranes\nV07 | berth 2 | start h38 | end h59 | 1 crane\nV06 | berth 3 | start h47 | end h58 | 4 cranes\n",
+     "instance": "small_n08_s3",
+     "solver": "fcfs"
     },
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 1
-    }
-   ],
-   "fell_back": true,
-   "final_check_errors": [],
-   "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 65. Vessels wait 78 hours in total before berthing. 5 vessels leave after their requested departure, 52 hours late in total. Berth occupancy is 54.4 percent and crane utilisation is 81.2 percent. The weighted plan cost is 662.\n\nBerth plan:\nV00 | berth 2 | start h1 | end h5 | 2 cranes\nV01 | berth 3 | start h9 | end h23 | 3 cranes\nV02 | berth 2 | start h9 | end h23 | 1 crane\nV05 | berth 1 | start h11 | end h24 | 1 crane\nV03 | berth 3 | start h23 | end h36 | 4 cranes\nV07 | berth 2 | start h24 | end h43 | 1 crane\nV04 | berth 3 | start h36 | end h50 | 4 cranes\nV06 | berth 3 | start h50 | end h65 | 4 cranes\n",
-   "instance": "small_n08_s4",
-   "solver": "mip"
-  },
-  {
-   "attempts": [
-    {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 0
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan covers three vessels assigned to two berths with a total makespan of twenty-four hours. Current metrics show an average wait time of {wait_hours} hours and zero late vessels recorded so far. Berth occupancy stands at {berth_occupancy_pct} percent while crane utilisation reaches {crane_utilisation_pct} percent across the yard. The projected operational cost for this shift is calculated based on these resource allocations.",
+       "reason": "number words: ['four', 'three', 'twenty', 'two', 'zero']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "Vessels require {wait_hours} hours before docking at available berths which will reach a maximum occupancy of {berth_occupancy_pct} percent during the shift. The operational makespan spans until all scheduled arrivals are processed, with potential delays resulting in {late_vessels} ships arriving {late_hours} hours past their time window. Crane utilisation will peak at {crane_utilisation_pct} percent while total cost depends on fuel and crew rates applied to every task.",
+       "reason": "field not next to a matching word: ['wait_hours']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 60. Vessels wait 9 hours in total before berthing. 1 vessels leave after their requested departure, 1 hours late in total. Berth occupancy is 48.9 percent and crane utilisation is 60.0 percent. The weighted plan cost is 44.\n\nBerth plan:\nV00 | berth 1 | start h4 | end h10 | 2 cranes\nV01 | berth 2 | start h13 | end h21 | 1 crane\nV02 | berth 3 | start h16 | end h34 | 2 cranes\nV03 | berth 2 | start h23 | end h32 | 2 cranes\nV04 | berth 1 | start h23 | end h33 | 1 crane\nV05 | berth 2 | start h36 | end h51 | 2 cranes\nV07 | berth 3 | start h38 | end h46 | 3 cranes\nV06 | berth 3 | start h46 | end h60 | 3 cranes\n",
+     "instance": "small_n08_s3",
+     "solver": "mip"
     },
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 1
-    }
-   ],
-   "fell_back": true,
-   "final_check_errors": [],
-   "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 60. Vessels wait 9 hours in total before berthing. 1 vessels leave after their requested departure, 3 hours late in total. Berth occupancy is 38.3 percent and crane utilisation is 62.3 percent. The weighted plan cost is 22.\n\nBerth plan:\nV00 | berth 3 | start h7 | end h19 | 3 cranes\nV01 | berth 1 | start h10 | end h16 | 2 cranes\nV02 | berth 1 | start h16 | end h22 | 2 cranes\nV03 | berth 1 | start h24 | end h28 | 2 cranes\nV04 | berth 2 | start h25 | end h36 | 3 cranes\nV05 | berth 3 | start h36 | end h52 | 4 cranes\nV07 | berth 2 | start h50 | end h56 | 1 crane\nV06 | berth 1 | start h52 | end h60 | 2 cranes\n",
-   "instance": "small_n08_s5",
-   "solver": "fcfs"
-  },
-  {
-   "attempts": [
-    {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 0
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan covers three vessels assigned to two berths with a total makespan of twenty-four hours. Current metrics show an average wait time of {wait_hours} hours and zero late vessels recorded so far. Berth occupancy stands at {berth_occupancy_pct} percent while crane utilisation reaches {crane_utilisation_pct} percent across the yard. The projected operational cost for this shift is calculated based on these resource allocations.",
+       "reason": "number words: ['four', 'three', 'twenty', 'two', 'zero']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "Vessels require {wait_hours} hours before docking at available berths which will reach a maximum occupancy of {berth_occupancy_pct} percent during the shift. The operational makespan spans until all scheduled arrivals are processed, with potential delays resulting in {late_vessels} ships arriving {late_hours} hours past their time window. Crane utilisation will peak at {crane_utilisation_pct} percent while total cost depends on fuel and crew rates applied to every task.",
+       "reason": "field not next to a matching word: ['wait_hours']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 62. Vessels wait 93 hours in total before berthing. 4 vessels leave after their requested departure, 68 hours late in total. Berth occupancy is 55.4 percent and crane utilisation is 85.8 percent. The weighted plan cost is 707.\n\nBerth plan:\nV00 | berth 2 | start h1 | end h5 | 2 cranes\nV01 | berth 3 | start h9 | end h20 | 4 cranes\nV02 | berth 2 | start h9 | end h23 | 1 crane\nV03 | berth 3 | start h20 | end h33 | 4 cranes\nV05 | berth 1 | start h23 | end h36 | 1 crane\nV04 | berth 3 | start h33 | end h47 | 4 cranes\nV07 | berth 2 | start h36 | end h55 | 1 crane\nV06 | berth 3 | start h47 | end h62 | 4 cranes\n",
+     "instance": "small_n08_s4",
+     "solver": "fcfs"
     },
     {
-     "accepted": false,
-     "raw": "Here\u2019s a shift brief for the container terminal berth planner:\n\nToday\u2019s plan focuses on vessels MSC Aurora, Maersk Eindhoven, and HMM Theodore, scheduled to berth at berths {Alpha} and {Beta}. We anticipate a makespan of {long} hours due to vessel arrival times, aiming to keep overall wait_hours below {short}. Unfortunately, we have {late_vessels} vessels currently impacting our schedule, adding {late_hours} to the total delay. Berth occupancy is projected at {high} percent, and crane utilization will be closely monitored to maintain a crane_utilisation_pct of {moderate}. This plan is estimated to incur a cost of {significant}.",
-     "reason": "unknown fields: ['Alpha', 'Beta', 'high', 'long', 'moderate', 'short', 'significant']",
-     "seed": 1
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan covers three vessels assigned to two berths with a total makespan of twenty-four hours. Current metrics show an average wait time of {wait_hours} hours and zero late vessels recorded so far. Berth occupancy stands at {berth_occupancy_pct} percent while crane utilisation reaches {crane_utilisation_pct} percent across the yard. The projected operational cost for this shift is calculated based on these resource allocations.",
+       "reason": "number words: ['four', 'three', 'twenty', 'two', 'zero']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "Vessels require {wait_hours} hours before docking at available berths which will reach a maximum occupancy of {berth_occupancy_pct} percent during the shift. The operational makespan spans until all scheduled arrivals are processed, with potential delays resulting in {late_vessels} ships arriving {late_hours} hours past their time window. Crane utilisation will peak at {crane_utilisation_pct} percent while total cost depends on fuel and crew rates applied to every task.",
+       "reason": "field not next to a matching word: ['wait_hours']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 65. Vessels wait 78 hours in total before berthing. 5 vessels leave after their requested departure, 52 hours late in total. Berth occupancy is 54.4 percent and crane utilisation is 81.2 percent. The weighted plan cost is 662.\n\nBerth plan:\nV00 | berth 2 | start h1 | end h5 | 2 cranes\nV01 | berth 3 | start h9 | end h23 | 3 cranes\nV02 | berth 2 | start h9 | end h23 | 1 crane\nV05 | berth 1 | start h11 | end h24 | 1 crane\nV03 | berth 3 | start h23 | end h36 | 4 cranes\nV07 | berth 2 | start h24 | end h43 | 1 crane\nV04 | berth 3 | start h36 | end h50 | 4 cranes\nV06 | berth 3 | start h50 | end h65 | 4 cranes\n",
+     "instance": "small_n08_s4",
+     "solver": "mip"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan covers three vessels assigned to two berths with a total makespan of twenty-four hours. Current metrics show an average wait time of {wait_hours} hours and zero late vessels recorded so far. Berth occupancy stands at {berth_occupancy_pct} percent while crane utilisation reaches {crane_utilisation_pct} percent across the yard. The projected operational cost for this shift is calculated based on these resource allocations.",
+       "reason": "number words: ['four', 'three', 'twenty', 'two', 'zero']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "Vessels require {wait_hours} hours before docking at available berths which will reach a maximum occupancy of {berth_occupancy_pct} percent during the shift. The operational makespan spans until all scheduled arrivals are processed, with potential delays resulting in {late_vessels} ships arriving {late_hours} hours past their time window. Crane utilisation will peak at {crane_utilisation_pct} percent while total cost depends on fuel and crew rates applied to every task.",
+       "reason": "field not next to a matching word: ['wait_hours']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 60. Vessels wait 9 hours in total before berthing. 1 vessels leave after their requested departure, 3 hours late in total. Berth occupancy is 38.3 percent and crane utilisation is 62.3 percent. The weighted plan cost is 22.\n\nBerth plan:\nV00 | berth 3 | start h7 | end h19 | 3 cranes\nV01 | berth 1 | start h10 | end h16 | 2 cranes\nV02 | berth 1 | start h16 | end h22 | 2 cranes\nV03 | berth 1 | start h24 | end h28 | 2 cranes\nV04 | berth 2 | start h25 | end h36 | 3 cranes\nV05 | berth 3 | start h36 | end h52 | 4 cranes\nV07 | berth 2 | start h50 | end h56 | 1 crane\nV06 | berth 1 | start h52 | end h60 | 2 cranes\n",
+     "instance": "small_n08_s5",
+     "solver": "fcfs"
+    },
+    {
+     "attempts": [
+      {
+       "accepted": false,
+       "attempt": 0,
+       "raw": "The plan covers three vessels assigned to two berths with a total makespan of twenty-four hours. Current metrics show an average wait time of {wait_hours} hours and zero late vessels recorded so far. Berth occupancy stands at {berth_occupancy_pct} percent while crane utilisation reaches {crane_utilisation_pct} percent across the yard. The projected operational cost for this shift is calculated based on these resource allocations.",
+       "reason": "number words: ['four', 'three', 'twenty', 'two', 'zero']"
+      },
+      {
+       "accepted": false,
+       "attempt": 1,
+       "raw": "Vessels require {wait_hours} hours before docking at available berths which will reach a maximum occupancy of {berth_occupancy_pct} percent during the shift. The operational makespan spans until all scheduled arrivals are processed, with potential delays resulting in {late_vessels} ships arriving {late_hours} hours past their time window. Crane utilisation will peak at {crane_utilisation_pct} percent while total cost depends on fuel and crew rates applied to every task.",
+       "reason": "field not next to a matching word: ['wait_hours']"
+      }
+     ],
+     "fell_back": true,
+     "final_check_errors": [],
+     "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 63. Vessels wait 0 hours in total before berthing. 0 vessels leave after their requested departure, 0 hours late in total. Berth occupancy is 50.3 percent and crane utilisation is 57.1 percent. The weighted plan cost is 4.\n\nBerth plan:\nV00 | berth 3 | start h7 | end h24 | 2 cranes\nV01 | berth 2 | start h10 | end h21 | 1 crane\nV02 | berth 1 | start h11 | end h17 | 2 cranes\nV03 | berth 2 | start h24 | end h28 | 2 cranes\nV04 | berth 1 | start h25 | end h41 | 2 cranes\nV05 | berth 3 | start h35 | end h56 | 3 cranes\nV06 | berth 1 | start h49 | end h63 | 1 crane\nV07 | berth 2 | start h50 | end h56 | 1 crane\n",
+     "instance": "small_n08_s5",
+     "solver": "mip"
     }
    ],
-   "fell_back": true,
-   "final_check_errors": [],
-   "final_text": "This plan covers 8 vessels on 3 berths and finishes at hour 63. Vessels wait 0 hours in total before berthing. 0 vessels leave after their requested departure, 0 hours late in total. Berth occupancy is 50.3 percent and crane utilisation is 57.1 percent. The weighted plan cost is 4.\n\nBerth plan:\nV00 | berth 3 | start h7 | end h24 | 2 cranes\nV01 | berth 2 | start h10 | end h21 | 1 crane\nV02 | berth 1 | start h11 | end h17 | 2 cranes\nV03 | berth 2 | start h24 | end h28 | 2 cranes\nV04 | berth 1 | start h25 | end h41 | 2 cranes\nV05 | berth 3 | start h35 | end h56 | 3 cranes\nV06 | berth 1 | start h49 | end h63 | 1 crane\nV07 | berth 2 | start h50 | end h56 | 1 crane\n",
-   "instance": "small_n08_s5",
-   "solver": "mip"
+   "schedules": 10
   }
- ],
- "schedules": 10
+ ]
 }

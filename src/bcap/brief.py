@@ -18,6 +18,27 @@ LINE = re.compile(r"^V(\d+) \| berth (\d+) \| start h(\d+) \| end h(\d+) \| (\d+
 NUMBER = re.compile(r"\d+(?:\.\d+)?")
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
+# Rules added after the first local-model run (see README): numbers written as words, names that
+# are not in the schedule, and fields placed next to words that describe something else.
+NUMBER_WORDS = re.compile(
+    r"\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
+    r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|"
+    r"ninety|hundred|thousand|dozen|half|twice|single|double|triple)\b", re.I)
+SENTENCE_SPLIT = re.compile(r"(?<=[.!?:;])\s+|\n+")
+WORD = re.compile(r"[A-Za-z][A-Za-z'\u2019-]*")
+ANCHORS = {
+    "vessels": ("vessel", "ship", "call"),
+    "berths": ("berth",),
+    "makespan": ("makespan", "finish", "complet", "end", "last", "done"),
+    "wait_hours": ("wait", "queu", "anchor", "idle"),
+    "late_vessels": ("late", "delay", "behind", "overdue", "after", "miss"),
+    "late_hours": ("late", "delay", "tardi", "overdue", "behind"),
+    "berth_occupancy_pct": ("occupan", "occupied"),
+    "crane_utilisation_pct": ("crane", "utilis", "utiliz"),
+    "cost": ("cost",),
+}
+WINDOW_BEFORE, WINDOW_AFTER = 8, 3
+
 TEMPLATE = (
     "This plan covers {vessels} vessels on {berths} berths and finishes at hour {makespan}. "
     "Vessels wait {wait_hours} hours in total before berthing. "
@@ -33,6 +54,47 @@ PROMPT = (
     "curly braces, exactly like {{wait_hours}}. Use at least four different fields. "
     "No lists, no headings, no advice that is not supported by the fields."
 )
+# Second prompt, written after reading the first run's texts: it states the stricter rules.
+PROMPT_V2 = PROMPT + (
+    "\nAlso: never write a number as a word (no 'three', 'half', 'single'). Do not name any vessel, "
+    "carrier or berth. Put every field right next to the words that say what it is, for example "
+    "'vessels wait {{wait_hours}} hours' or 'crane utilisation is {{crane_utilisation_pct}} percent'. "
+    "Start directly with the brief, no introduction."
+)
+
+
+def number_words(text: str) -> list:
+    return sorted({m.lower() for m in NUMBER_WORDS.findall(text)})
+
+
+def stray_names(text: str) -> list:
+    """Capitalised words that do not start a sentence: vessel, carrier or berth names."""
+    out = set()
+    for sentence in SENTENCE_SPLIT.split(PLACEHOLDER.sub(" ", text)):
+        words = WORD.findall(sentence)
+        out.update(w.strip("'’-") for w in words[1:] if w[0].isupper() and not w.isupper())
+    return sorted(out)
+
+
+def misplaced_fields(narrative: str) -> list:
+    """Fields with no word that names them among the nearby words."""
+    bad = []
+    for m in PLACEHOLDER.finditer(narrative):
+        stems = ANCHORS.get(m.group(1), ())
+        before = WORD.findall(PLACEHOLDER.sub(" ", narrative[:m.start()]))[-WINDOW_BEFORE:]
+        after = WORD.findall(PLACEHOLDER.sub(" ", narrative[m.end():]))[:WINDOW_AFTER]
+        near = [w.lower() for w in before + after]
+        if stems and not any(w.startswith(st) for w in near for st in stems):
+            bad.append(m.group(1))
+    return bad
+
+
+def narrative_schema(names) -> dict:
+    """JSON schema for constrained decoding: no digits and no braces except known placeholders."""
+    alternatives = "|".join(sorted(names))
+    pattern = "^([^0-9{}]|\\{(" + alternatives + ")\\})+$"
+    return {"type": "object", "properties": {"narrative": {"type": "string", "pattern": pattern}},
+            "required": ["narrative"]}
 
 
 def kpi_values(inst: Instance, sched: dict) -> dict:
@@ -64,6 +126,15 @@ def fill(narrative: str, inst: Instance, sched: dict) -> str:
         raise ValueError(f"unknown fields: {unknown}")
     if "{" in PLACEHOLDER.sub("", narrative) or "}" in PLACEHOLDER.sub("", narrative):
         raise ValueError("malformed placeholder")
+    words = number_words(narrative)
+    if words:
+        raise ValueError(f"number words: {words}")
+    names = stray_names(narrative)
+    if names:
+        raise ValueError(f"names not in the schedule: {names}")
+    off = misplaced_fields(narrative)
+    if off:
+        raise ValueError(f"field not next to a matching word: {off}")
     text = PLACEHOLDER.sub(lambda m: values[m.group(1)], narrative.strip())
     return text + "\n\n" + PLAN_HEADER + "\n" + "\n".join(plan_lines(inst, sched)) + "\n"
 
@@ -82,6 +153,10 @@ def check_brief(text: str, inst: Instance, sched: dict) -> list:
     for num in NUMBER.findall(narrative):
         if num not in allowed:
             errors.append(f"number {num} in the narrative is not a KPI of this schedule")
+    for word in number_words(narrative):
+        errors.append(f"number word '{word}' in the narrative")
+    for name in stray_names(narrative):
+        errors.append(f"name '{name}' in the narrative is not part of the schedule")
     seen = {}
     for line in [ln.strip() for ln in plan.strip().splitlines() if ln.strip()]:
         m = LINE.match(line)
@@ -101,12 +176,32 @@ def check_brief(text: str, inst: Instance, sched: dict) -> list:
 
 
 def ollama_narrative(inst: Instance, sched: dict, model: str, host: str = "http://127.0.0.1:11434",
-                     timeout: float = 120.0, seed: int = 0) -> str:
-    """Ask a local Ollama model for a placeholder narrative (optional; not used in tests or CI)."""
-    fields = "\n".join(f"- {k}" for k in kpi_values(inst, sched))
-    body = json.dumps({"model": model, "prompt": PROMPT.format(fields=fields), "stream": False,
-                       "options": {"temperature": 0, "seed": seed}}).encode("utf-8")
-    req = urllib.request.Request(host + "/api/generate", data=body,
+                     timeout: float = 300.0, seed: int = 0, temperature: float = 0.0,
+                     prompt: str = PROMPT, constrained: bool = False, think=None, feedback=None) -> str:
+    """Ask a local Ollama model for a placeholder narrative (optional; not used in tests or CI).
+
+    constrained: decode against `narrative_schema`, so digits and unknown fields cannot be produced.
+    feedback: the reason the previous attempt was rejected, passed back to the model on a retry.
+    """
+    values = kpi_values(inst, sched)
+    text = prompt.format(fields="\n".join(f"- {k}" for k in values))
+    if feedback:
+        text += f"\nYour previous answer was rejected ({feedback}). Write it again and follow every rule."
+    if constrained:
+        text += "\nReturn JSON with one key, narrative."
+    body = {"model": model, "prompt": text, "stream": False,
+            "options": {"temperature": temperature, "seed": seed}}
+    if constrained:
+        body["format"] = narrative_schema(values)
+    if think is not None:
+        body["think"] = think
+    req = urllib.request.Request(host + "/api/generate", data=json.dumps(body).encode("utf-8"),
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))["response"].strip()
+        out = json.loads(resp.read().decode("utf-8"))["response"].strip()
+    if not constrained:
+        return out
+    try:
+        return str(json.loads(out)["narrative"]).strip()
+    except (ValueError, KeyError, TypeError):
+        return out

@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 C, H, M, R, B, G = ("src/bcap/core.py", "src/bcap/heuristics.py", "src/bcap/mip.py",
                     "src/bcap/replan.py", "src/bcap/brief.py", "src/bcap/generator.py")
+S = "scripts/llm_brief.py"
 
 MUTANTS = [
     (C, "v.workload / q ** self.interference", "v.workload / q", "no crane interference"),
@@ -64,6 +65,21 @@ MUTANTS = [
      "unknown vessels in brief accepted"),
     (G, "probe.duration(v, qmax)))", "probe.duration(v, qmin)))", "due time from slowest handling"),
     (G, "t += -math.log(1.0 - rng.random()) * mean_gap", "t += mean_gap", "arrivals evenly spaced"),
+    # added with the stricter brief rules (second LLM round)
+    (B, "    words = number_words(narrative)\n    if words:", "    words = number_words(narrative)\n    if False:",
+     "number words allowed in a narrative"),
+    (B, "    names = stray_names(narrative)\n    if names:", "    names = stray_names(narrative)\n    if False:",
+     "invented names allowed in a narrative"),
+    (B, "if stems and not any(w.startswith(st) for w in near for st in stems):", "if False:",
+     "fields accepted anywhere"),
+    (B, "WINDOW_BEFORE, WINDOW_AFTER = 8, 3", "WINDOW_BEFORE, WINDOW_AFTER = 80, 30", "anchor window widened"),
+    (B, "if w[0].isupper() and not w.isupper())", "if w[0].isupper())", "acronyms counted as names"),
+    (B, 'alternatives = "|".join(sorted(names))', 'alternatives = r"\\w+"', "schema allows any field name"),
+    (B, "    for word in number_words(narrative):", "    for word in []:", "final check ignores number words"),
+    (B, "    for name in stray_names(narrative):", "    for name in []:", "final check ignores names"),
+    (S, "raw = narrator(inst, sched, attempt, feedback)", "raw = narrator(inst, sched, attempt, None)",
+     "retry gets no rejection reason"),
+    (S, 'r["final_text"].split("Berth plan:")[0])]', 'r["final_text"])]', "audit reads the plan lines too"),
 ]
 
 

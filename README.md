@@ -124,13 +124,27 @@ V07 | berth 1 | start h33 | end h45 | 1 crane
 V06 | berth 3 | start h41 | end h51 | 4 cranes
 ```
 
-Local LLM narrative (optional, Ollama `gemma3:4b`, not used in tests or CI): for 10 schedules the model was asked to write the narrative with placeholders only. 0 narratives passed the placeholder rules at the first attempt, 0 after one retry, and 10 fell back to the template. 10 of 10 final briefs passed the number check. 20 of the 20 rejected attempts used placeholder names that are not KPI fields (for example `{Alpha}`), so with this model every brief fell back to the template. Source: `results/llm_brief.json`.
+Local language model, first run (optional, Ollama `gemma3:4b`, not used in tests or CI): for 10 schedules the model was asked to write the narrative with placeholders only, with the original prompt and only the first two rules (no digits, no unknown fields); the retry repeated the same request at `temperature=0`. 0 narratives passed at the first attempt, 0 after the retry, and 10 fell back to the template. 10 of 10 final briefs passed the number check. 20 of the 20 rejected attempts used placeholder names that are not KPI fields (for example `{Alpha}`), so with this model every brief fell back to the template. Source: `results/llm_brief_v1.json`.
+
+Reading those texts, and a few probe answers, showed more failure kinds that the first two rules cannot see: numbers written as words, invented vessel and carrier names, and a field put where a different quantity belongs (a makespan filled with the late hours). Three rules were then added to `fill` and `check_brief`: no number words, no capitalised names inside a sentence, and every field within eight words before or three words after a word that names it. The prompt now states these rules, a retry passes the rejection reason back to the model at `temperature=0.7`, and an option constrains decoding with a JSON schema whose pattern allows no digits and no unknown fields. All of this was designed after seeing the first run, so the table below is a second round, not a blind result. Each configuration was run once.
+
+| Model | Decoding | Passed at first try | Passed after retry | Fell back to template | Final check passed | Rejection reasons (attempts) |
+|---|---|---|---|---|---|---|
+| `gemma3:4b` | constrained | 0 of 10 | 0 | 10 | 10 of 10 | field not next to a matching word: 20 |
+| `gemma3:4b` | free | 0 of 10 | 0 | 10 | 10 of 10 | field not next to a matching word: 20 |
+| `qwen3.5:4b` | constrained | 10 of 10 | 0 | 0 | 10 of 10 | none |
+| `qwen3.5:4b` | free | 0 of 10 | 0 | 10 | 10 of 10 | field not next to a matching word: 10; number words: 10 |
+
+
+Reading the 10 accepted narratives of `qwen3.5:4b` (constrained) after the run: 10 of them call a total an average (for example "average wait times" for the total waiting hours). No rule catches this, so passing the rules does not make a narrative correct. The count is now computed by `audit` in `scripts/llm_brief.py`.
+
+The field-position rule also rejects some acceptable sentences: a narrative that wrote that the late vessels "are expected to contribute" the late hours was rejected because no word naming late vessels sits close enough to the field. The template therefore stays the default brief; a model narrative would need a person or a stronger check before use. Every final brief is either an accepted narrative or the template, and both are checked. Source: `results/llm_brief.json`.
 
 ## Tests
 
 `pytest` runs offline. It includes brute-force optimality checks on a hand-made instance, a check that every number in this README appears in `results/`, and a check that this file is what `scripts/build_readme.py` produces.
 
-Mutation testing (`scripts/mutation_test.py`): 39 planted bugs, each run against the whole suite in a scratch copy. Before scoring, the harness plants a control bug (every plan costs the same constant) and stops if the suite does not fail on it. First run: 33 of 39 killed. After adding tests aimed at the survivors: 39 of 39 killed. Source: `results/mutation.json`.
+Mutation testing (`scripts/mutation_test.py`): 49 planted bugs, each run against the whole suite in a scratch copy. Before scoring, the harness plants a control bug (every plan costs the same constant) and stops if the suite does not fail on it. First run: 33 of 39 killed. After adding tests aimed at the survivors, and 10 more bugs for the stricter brief rules: 49 of 49 killed. Source: `results/mutation.json`.
 
 ## Reproduce
 
@@ -156,7 +170,7 @@ MIP runs that stop at the time limit depend on machine speed, so those rows can 
 - The ALNS is weaker than the MIP wherever the MIP finishes. At the largest size the MIP often stops at its time limit, and sizes beyond that were not studied.
 - Time-limited MIP rows depend on machine speed and load; the experiments ran on one machine while other jobs were running.
 - Confidence intervals rest on few instances per size and are wide.
-- The brief check proves numbers are schedule values; it does not judge the wording.
+- The brief rules are heuristics: they reject numbers that are not schedule values, number words, capitalised names inside a sentence and fields far from a word naming them; they do not prove the wording is right.
 
 ## Sources and licence
 
