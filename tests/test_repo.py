@@ -185,6 +185,10 @@ def test_slower_run_record_matches_the_committed_results():
     worst = max(slow["differences"], key=lambda d: d["rerun_extra_cost"] - d["committed_extra_cost"])
     row = rows[worst["instance"], worst["kind"], worst["scenario_seed"]]
     assert worst["rerun_extra_cost"] > row["right_shift_extra_cost"]       # the README says so
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    for d in slow["differences"]:                                          # none left out of the README
+        if d["instance"] != slow["baseline"]["instance"]:
+            assert f"{d['rerun_extra_cost']} instead of {d['committed_extra_cost']}" in text
 
 
 def test_llm_summaries_follow_from_the_rows_and_repeats_are_disclosed():
@@ -216,6 +220,7 @@ def test_first_screen_states_results_and_limits():
     assert f"proved optimality on {proven} of {len(static['rows'])} instances" in top
     assert f"{last['alns_gap_pct_mean']} ± {last['alns_gap_pct_ci_half']} % at {last['vessels']}" in top
     assert "Main limits: generated data only" in top
+    assert "that hit a time limit can come out differently" in top
 
 
 def test_committed_brief_example_passes_check():

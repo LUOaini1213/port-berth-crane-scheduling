@@ -10,7 +10,7 @@ In short:
 - Exact against heuristic: the MIP proved optimality on 21 of 25 instances. The mean ALNS gap to the MIP plan is 0.5 ± 1.4 % at 8 vessels and 25.7 ± 54.1 % at 40, where the MIP plan is itself proven optimal on only 2 of 5 instances.
 - Against FCFS, summed cost falls by 13.9 to 48.1 % with the MIP and by 12.3 to 39.1 % with the ALNS, depending on size.
 - Mean extra cost of a disruption, re-optimising with a small stability penalty against only pushing starts later: 16.4 against 65.2 after a delay (cheaper in 4 of 10 scenarios, equal in 6); 35.9 against 110.2 after a breakdown (cheaper in 6 of 10 scenarios, equal in 4).
-- Main limits: generated data only, 5 instances per size (hence the wide intervals), cranes pooled per hour without positions, single disruptions. At the largest size neither method is shown to be close to optimal.
+- Main limits: generated data only, 5 instances per size (hence the wide intervals), cranes pooled per hour without positions, single disruptions. At the largest size neither method is shown to be close to optimal. MIP runs and re-plans that hit a time limit can come out differently, and worse, on a slower machine or with other package versions.
 
 ## What it does
 
@@ -115,7 +115,7 @@ Every baseline plan was proven optimal by the MIP in the run reported here.
 
 Re-run check (2026-11-15): `python scripts/run_experiments.py replan` was run again from the same code. The summary table above came out identical. The only difference: for `large_n20_s4` the field `baseline_optimal` went from true to false (same baseline cost 1048; in the re-run the MIP stopped at the 120 s limit before proving optimality). Source: `results/rerun_check.json`.
 
-This table does depend on machine speed. In a slower run (2026-12-23, other jobs running) 12 of the 60 MIP re-plans came out different. For `large_n20_s4` the time limit stopped the baseline at cost 1050 instead of 1048; breakdown times are drawn from the baseline plan's length, so its scenarios changed too. For `large_n20_s1` one delay re-plan at penalty 3 hit its time limit with an extra cost of 454 instead of 50, worse than right-shift repair: a time-limited re-plan is not guaranteed to be good. The other instances were identical. Same source file.
+This table does depend on machine speed. In a slower run (2026-12-23, other jobs running) 12 of the 60 MIP re-plans came out different. For `large_n20_s4` the time limit stopped the baseline at cost 1050 instead of 1048; breakdown times are drawn from the baseline plan's length, so its scenarios changed too. For `large_n20_s1` one delay re-plan at penalty 3 hit its time limit with an extra cost of 454 instead of 50, worse than right-shift repair: a time-limited re-plan is not guaranteed to be good. Another `large_n20_s1` delay re-plan, at penalty 0, ended at 47 instead of 45. The other 3 instances were identical. Same source file.
 
 Extra cost can be negative after a delay: waiting is counted from the vessel's new arrival time, so a vessel that would have waited at anchor anyway records fewer waiting hours. Scenarios from the same instance share a baseline, so the intervals treat them as more independent than they are.
 

@@ -66,7 +66,8 @@ def _in_short(cfg: dict, static: dict, rep: dict) -> list:
         f"starts later: {'; '.join(parts)}.",
         f"- Main limits: generated data only, {len(cfg['instance_seeds'])} instances per size (hence the wide "
         "intervals), cranes pooled per hour without positions, single disruptions. At the largest size neither "
-        "method is shown to be close to optimal.",
+        "method is shown to be close to optimal. MIP runs and re-plans that hit a time limit can come out "
+        "differently, and worse, on a slower machine or with other package versions.",
         "",
     ]
 
@@ -279,6 +280,7 @@ def render() -> str:
         if slow:
             b = slow["baseline"]
             worst = max(slow["differences"], key=lambda d: d["rerun_extra_cost"] - d["committed_extra_cost"])
+            others = [d for d in slow["differences"] if d is not worst and d["instance"] != b["instance"]]
             add(f"This table does depend on machine speed. In a slower run ({slow['date']}, other jobs running) "
                 f"{slow['replans_different']} of the {slow['replans']} MIP re-plans came out different. For "
                 f"`{b['instance']}` the time limit stopped the baseline at cost {b['rerun_cost']} instead of "
@@ -286,7 +288,10 @@ def render() -> str:
                 f"changed too. For `{worst['instance']}` one {worst['kind']} re-plan at penalty {worst['shift_penalty']} "
                 f"hit its time limit with an extra cost of {worst['rerun_extra_cost']} instead of "
                 f"{worst['committed_extra_cost']}, worse than right-shift repair: a time-limited re-plan is not "
-                "guaranteed to be good. The other instances were identical. Same source file.")
+                "guaranteed to be good. " + "".join(
+                    f"Another `{d['instance']}` {d['kind']} re-plan, at penalty {d['shift_penalty']}, ended at "
+                    f"{d['rerun_extra_cost']} instead of {d['committed_extra_cost']}. " for d in others)
+                + f"The other {len(slow['instances_identical'])} instances were identical. Same source file.")
             add("")
     add("Extra cost can be negative after a delay: waiting is counted from the vessel's new arrival time, so a "
         "vessel that would have waited at anchor anyway records fewer waiting hours. Scenarios from the same "
