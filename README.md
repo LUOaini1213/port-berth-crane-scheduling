@@ -115,6 +115,8 @@ Every baseline plan was proven optimal by the MIP in the run reported here.
 
 Re-run check (2026-11-15): `python scripts/run_experiments.py replan` was run again from the same code. The summary table above came out identical. The only difference: for `large_n20_s4` the field `baseline_optimal` went from true to false (same baseline cost 1048; in the re-run the MIP stopped at the 120 s limit before proving optimality). Source: `results/rerun_check.json`.
 
+This table does depend on machine speed. In a slower run (2026-12-23, other jobs running) 12 of the 60 MIP re-plans came out different. For `large_n20_s4` the time limit stopped the baseline at cost 1050 instead of 1048; breakdown times are drawn from the baseline plan's length, so its scenarios changed too. For `large_n20_s1` one delay re-plan at penalty 3 hit its time limit with an extra cost of 454 instead of 50, worse than right-shift repair: a time-limited re-plan is not guaranteed to be good. The other instances were identical. Same source file.
+
 Extra cost can be negative after a delay: waiting is counted from the vessel's new arrival time, so a vessel that would have waited at anchor anyway records fewer waiting hours. Scenarios from the same instance share a baseline, so the intervals treat them as more independent than they are.
 
 ## Shift brief
@@ -170,7 +172,7 @@ python -m venv .venv
 .venv/bin/python scripts/build_readme.py
 ```
 
-MIP runs that stop at the time limit depend on machine speed, so those rows can differ on another machine; instances, FCFS and ALNS costs are deterministic for the pinned versions.
+MIP runs that stop at the time limit depend on machine speed, so those rows, and the re-planning scenarios built on such a plan, can differ on another machine; instances, FCFS and ALNS costs are deterministic for the pinned versions.
 
 ## Limitations
 

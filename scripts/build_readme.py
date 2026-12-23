@@ -275,6 +275,19 @@ def render() -> str:
                      f"{str(d['committed']).lower()} to {str(d['rerun']).lower()} ({d['note']}). ")
         add(line + "Source: `results/rerun_check.json`.")
         add("")
+        slow = rr.get("slower_run")
+        if slow:
+            b = slow["baseline"]
+            worst = max(slow["differences"], key=lambda d: d["rerun_extra_cost"] - d["committed_extra_cost"])
+            add(f"This table does depend on machine speed. In a slower run ({slow['date']}, other jobs running) "
+                f"{slow['replans_different']} of the {slow['replans']} MIP re-plans came out different. For "
+                f"`{b['instance']}` the time limit stopped the baseline at cost {b['rerun_cost']} instead of "
+                f"{b['committed_cost']}; breakdown times are drawn from the baseline plan's length, so its scenarios "
+                f"changed too. For `{worst['instance']}` one {worst['kind']} re-plan at penalty {worst['shift_penalty']} "
+                f"hit its time limit with an extra cost of {worst['rerun_extra_cost']} instead of "
+                f"{worst['committed_extra_cost']}, worse than right-shift repair: a time-limited re-plan is not "
+                "guaranteed to be good. The other instances were identical. Same source file.")
+            add("")
     add("Extra cost can be negative after a delay: waiting is counted from the vessel's new arrival time, so a "
         "vessel that would have waited at anchor anyway records fewer waiting hours. Scenarios from the same "
         "instance share a baseline, so the intervals treat them as more independent than they are.")
@@ -378,8 +391,8 @@ def render() -> str:
     add(".venv/bin/python scripts/build_readme.py")
     add("```")
     add("")
-    add("MIP runs that stop at the time limit depend on machine speed, so those rows can differ on "
-        "another machine; instances, FCFS and ALNS costs are deterministic for the pinned versions.")
+    add("MIP runs that stop at the time limit depend on machine speed, so those rows, and the "
+        "re-planning scenarios built on such a plan, can differ on another machine; instances, FCFS and ALNS costs are deterministic for the pinned versions.")
     add("")
     add("## Limitations")
     add("")

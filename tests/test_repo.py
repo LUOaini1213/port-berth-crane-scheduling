@@ -170,6 +170,23 @@ def test_replan_summary_follows_from_the_rows():
             _close(p["berth_changes_mean"], statistics.fmean(q["berth_changes"] for q in at))
 
 
+def test_slower_run_record_matches_the_committed_results():
+    slow = json.loads((RES / "rerun_check.json").read_text(encoding="utf-8"))["slower_run"]
+    rows = {(r["instance"], r["kind"], r["scenario_seed"]): r
+            for r in json.loads((RES / "replan.json").read_text(encoding="utf-8"))["rows"]}
+    assert slow["replans"] == sum(len(r["replans"]) for r in rows.values())
+    assert slow["replans_different"] == len(slow["differences"])
+    assert not {d["instance"] for d in slow["differences"]} & set(slow["instances_identical"])
+    assert {k[0] for k in rows} == {d["instance"] for d in slow["differences"]} | set(slow["instances_identical"])
+    for d in slow["differences"]:
+        row = rows[d["instance"], d["kind"], d["scenario_seed"]]
+        entry = next(p for p in row["replans"] if p["shift_penalty"] == d["shift_penalty"])
+        assert (entry["extra_cost"], entry["optimal"]) == (d["committed_extra_cost"], d["committed_optimal"])
+    worst = max(slow["differences"], key=lambda d: d["rerun_extra_cost"] - d["committed_extra_cost"])
+    row = rows[worst["instance"], worst["kind"], worst["scenario_seed"]]
+    assert worst["rerun_extra_cost"] > row["right_shift_extra_cost"]       # the README says so
+
+
 def test_llm_summaries_follow_from_the_rows_and_repeats_are_disclosed():
     v1 = json.loads((RES / "llm_brief_v1.json").read_text(encoding="utf-8"))
     runs = [v1] + json.loads((RES / "llm_brief.json").read_text(encoding="utf-8"))["runs"]
