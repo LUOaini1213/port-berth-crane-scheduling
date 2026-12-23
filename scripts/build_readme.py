@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +23,53 @@ def _llm_reasons(llm: dict) -> str:
     tail = (", so with this model every brief fell back to the template. "
             if llm["fell_back"] == llm["schedules"] else ". ")
     return text + tail
+
+
+def _distinct(rows: list, attempt: int) -> int:
+    """Number of different texts the model returned at one attempt (0 if there was no such attempt)."""
+    return len({r["attempts"][attempt]["raw"] for r in rows if len(r["attempts"]) > attempt})
+
+
+def _replan_savings(rows: list, kind: str, penalty) -> tuple:
+    """Scenarios in which re-optimising at `penalty` was cheaper than / equal to / dearer than right-shift
+    repair, and the median saving over the scenarios."""
+    saved = [r["right_shift_extra_cost"] - p["extra_cost"] for r in rows if r["kind"] == kind
+             for p in r["replans"] if p["shift_penalty"] == penalty]
+    return sum(x > 0 for x in saved), sum(x == 0 for x in saved), sum(x < 0 for x in saved), statistics.median(saved)
+
+
+def _in_short(cfg: dict, static: dict, rep: dict) -> list:
+    """First-screen summary; every number is read from results/."""
+    summ, pen = static["summary"], cfg["replan"]["shift_penalties"][1]
+    first, last = summ[0], summ[-1]
+    mip = [s["mip_saving_vs_fcfs_pct"] for s in summ]
+    heur = [s["alns_saving_vs_fcfs_pct"] for s in summ]
+    parts = []
+    for e in rep["summary"]:
+        at = next(p for p in e["by_penalty"] if p["shift_penalty"] == pen)
+        better, equal, _, _ = _replan_savings(rep["rows"], e["kind"], pen)
+        parts.append(f"{_f(at['extra_cost_mean'])} against {_f(e['right_shift_extra_cost_mean'])} after a {e['kind']} "
+                     f"(cheaper in {better} of {e['scenarios']} scenarios, equal in {equal})")
+    return [
+        "In short:",
+        "",
+        "- Built: an exact MIP, an ALNS heuristic and a first-come-first-served (FCFS) rule for berth and crane "
+        "planning, plus re-planning after a disruption.",
+        f"- Exact against heuristic: the MIP proved optimality on {sum(s['mip_proven_optimal'] for s in summ)} of "
+        f"{len(static['rows'])} instances. The mean ALNS gap to the MIP plan is "
+        f"{_pm(first['alns_gap_pct_mean'], first['alns_gap_pct_ci_half'])} % at {first['vessels']} vessels and "
+        f"{_pm(last['alns_gap_pct_mean'], last['alns_gap_pct_ci_half'])} % at {last['vessels']}, where the MIP "
+        f"plan is itself proven optimal on only {last['mip_proven_optimal']} of {last['instances']} instances.",
+        f"- Against FCFS, summed cost falls by {_f(min(mip))} to {_f(max(mip))} % with the MIP and by "
+        f"{_f(min(heur))} to {_f(max(heur))} % with the ALNS, depending on size.",
+        "- Mean extra cost of a disruption, re-optimising with a small stability penalty against only pushing "
+        f"starts later: {'; '.join(parts)}.",
+        f"- Main limits: generated data only, {len(cfg['instance_seeds'])} instances per size (hence the wide "
+        "intervals), cranes pooled per hour without positions, single disruptions. At the largest size neither "
+        "method is shown to be close to optimal.",
+        "",
+    ]
+
 
 def _load(name: str):
     path = RES / name
@@ -44,6 +92,9 @@ def _static_reading(summary: list, rows: list) -> str:
            f"The mean ALNS gap to the MIP grows from {_f(first['alns_gap_pct_mean'])} % at {first['vessels']} "
            f"vessels to {_f(last['alns_gap_pct_mean'])} % at {last['vessels']} vessels, and its confidence "
            "interval widens with size. ")
+    if all(s["alns_gap_pct_mean"] <= s["alns_gap_pct_ci_half"] for s in summary):
+        out += (f"With {first['instances']} instances per size every one of these intervals includes zero, so the growth "
+                "is a pattern in the means, not an established trend; the larger sizes also use the larger terminal. ")
     if last["mip_proven_optimal"] < last["instances"]:
         out += (f"At {last['vessels']} vessels the MIP proved optimality on only {last['mip_proven_optimal']} of "
                 f"{last['instances']} instances within the limit and its worst remaining gap to its own bound was "
@@ -55,7 +106,7 @@ def _static_reading(summary: list, rows: list) -> str:
     if all(r["mip_cost"] <= r["fcfs_cost"] for r in rows):
         out += "The MIP plan was also no worse than FCFS on every instance. "
     out += ("The FCFS gap in percent is inflated by instances whose "
-            "optimal cost is very small; the saving on summed cost below is the steadier comparison. "
+            "optimal cost is very small; the saving on summed cost above is the steadier comparison. "
             "Per-instance rows, seeds and bounds are in the results file.")
     return out
 
@@ -75,6 +126,7 @@ def render() -> str:
     add("All instances here come from the documented random generator in this repository. "
         "No public benchmark set and no real port data are used (see `docs/sources.md`).")
     add("")
+    L.extend(_in_short(cfg, static, rep))
     add("## What it does")
     add("")
     add("- Plans which berth each vessel uses, when it starts, and how many quay cranes it gets.")
@@ -139,7 +191,8 @@ def render() -> str:
             f"{c['cranes'][0]} to {c['cranes'][1]} | {c['weight']} |")
     add("")
     for name, t in gen["terminals"].items():
-        add(f"- Terminal `{name}`: berths of {', '.join(str(x) for x in t['berth_lengths_m'])} m, "
+        sizes = [n for g in cfg["groups"] if g["terminal"] == name for n in g["sizes"]]
+        add(f"- Terminal `{name}` ({', '.join(str(n) for n in sizes)} vessels): berths of {', '.join(str(x) for x in t['berth_lengths_m'])} m, "
             f"{t['cranes']} cranes.")
     add(f"- Arrivals: exponential gaps sized for a crane load factor of {cfg['load_factor']}. "
         f"Requested departure: arrival + fastest handling time × a slack drawn from "
@@ -149,7 +202,8 @@ def render() -> str:
     add("")
     add(f"Each size has {len(cfg['instance_seeds'])} instances. ALNS is run with "
         f"{len(cfg['alns_seeds'])} seeds and {cfg['alns_iterations']} iterations per instance. "
-        f"The MIP has a {cfg['mip_time_limit_s']} s limit. Gaps are relative to the MIP solution; "
+        f"The MIP has a {cfg['mip_time_limit_s']} s limit. Gaps are relative to the MIP solution, "
+        "except the ALNS gap to the MIP bound, which is relative to that bound; "
         f"± is the half-width of a {cfg['confidence_level_pct']}% t-interval across instances "
         "(each instance contributes its mean over seeds). Source: `results/static.json`.")
     add("")
@@ -201,6 +255,13 @@ def render() -> str:
             f"{rp['shift_penalties'][1]} in {e['alns_matches_mip_at_penalty_1']} of {e['scenarios']} scenarios; "
             f"the crane loss had to be clamped to cranes already committed in {e['clamped_scenarios']} scenarios.")
     add("")
+    pen = rp["shift_penalties"][1]
+    for e in rep["summary"]:
+        better, equal, worse, median = _replan_savings(rep["rows"], e["kind"], pen)
+        add(f"- {e['kind']}: re-optimising at penalty {pen} was cheaper than right-shift repair in {better} of "
+            f"{e['scenarios']} scenarios, equal in {equal} and dearer in {worse}; the median saving "
+            f"was {_f(median)}.")
+    add("")
     if all(r["baseline_optimal"] for r in rep["rows"]):
         add("Every baseline plan was proven optimal by the MIP in the run reported here.")
         add("")
@@ -238,24 +299,32 @@ def render() -> str:
             f"template. {llm_v1['final_check_passed']} of {llm_v1['schedules']} final briefs passed the number "
             "check. " + _llm_reasons(llm_v1) + "Source: `results/llm_brief_v1.json`.")
         add("")
+        add("These counts are not independent trials. The prompt lists only the field names, never the values, so "
+            f"all {llm_v1['schedules']} schedules sent the model the same request: the first run returned "
+            f"{_distinct(llm_v1['rows'], 0)} different texts at the first attempt and "
+            f"{_distinct(llm_v1['rows'], 1)} at the retry. The same holds for the second round below, where the "
+            "column \"Different texts\" gives the count per attempt.")
+        add("")
         add("Reading those texts, and a few probe answers, showed more failure kinds that the first two rules "
             "cannot see: numbers written as words, invented vessel and carrier names, and a field put where a "
             "different quantity belongs (a makespan filled with the late hours). Three rules were then added to "
-            "`fill` and `check_brief`: no number words, no capitalised names inside a sentence, and every field "
-            "within eight words before or three words after a word that names it. The prompt now states these "
+            "`fill`: no number words, no capitalised names inside a sentence, and every field within eight words "
+            "before or three words after a word that names it. `check_brief` repeats the first two on the finished "
+            "text; it cannot repeat the third, because the placeholders are gone by then. The prompt now states these "
             "rules, a retry passes the rejection reason back to the model at `temperature=0.7`, and an option "
             "constrains decoding with a JSON schema whose pattern allows no digits and no unknown fields. All of "
             "this was designed after seeing the first run, so the table below is a second round, not a blind "
             "result. Each configuration was run once.")
         add("")
     if llm and llm.get("runs"):
-        add("| Model | Decoding | Passed at first try | Passed after retry | Fell back to template "
+        add("| Model | Decoding | Different texts (first try, retry) | Passed at first try | Passed after retry | Fell back to template "
             "| Final check passed | Rejection reasons (attempts) |")
-        add("|---|---|---|---|---|---|---|")
+        add("|---|---|---|---|---|---|---|---|")
         for r in llm["runs"]:
             reasons = "; ".join(f"{k}: {v}" for k, v in sorted(r["rejection_reasons"].items(),
                                                                 key=lambda kv: (-kv[1], kv[0]))) or "none"
-            add(f"| `{r['model']}` | {r['decoding']} | {r['accepted_first_try']} of {r['schedules']} | "
+            add(f"| `{r['model']}` | {r['decoding']} | {_distinct(r['rows'], 0)}, {_distinct(r['rows'], 1)} | "
+                f"{r['accepted_first_try']} of {r['schedules']} | "
                 f"{r['accepted_after_retry']} | {r['fell_back']} | {r['final_check_passed']} of "
                 f"{r['schedules']} | {reasons} |")
         add("")
@@ -264,7 +333,8 @@ def render() -> str:
             if a.get("accepted"):
                 add("")
                 add(f"Reading the {a['accepted']} accepted narratives of `{r['model']}` ({r['decoding']}) after the "
-                    f"run: {a['calls_a_total_an_average']} of them call a total an average (for example \"average wait "
+                    f"run (different texts among them: {_distinct(r['rows'], 0)}): "
+                    f"{a['calls_a_total_an_average']} of them call a total an average (for example \"average wait "
                     "times\" for the total waiting hours). No rule catches this, so passing the rules does not make a "
                     "narrative correct. The count is now computed by `audit` in `scripts/llm_brief.py`.")
         add("")

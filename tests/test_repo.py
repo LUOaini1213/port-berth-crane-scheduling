@@ -2,9 +2,12 @@
 import importlib.util
 import json
 import re
+import statistics
 import subprocess
 
+import pytest
 import yaml
+from scipy import stats
 
 from bcap.brief import check_brief
 from bcap.core import Instance, evaluate, violations
@@ -106,6 +109,96 @@ def test_replan_results_are_internally_consistent():
             assert costs == sorted(costs)                      # more stability never costs less
             assert costs[0] <= row["right_shift_extra_cost"]
         assert row["mip_objective_at_penalty_1"] <= row["alns_objective_at_penalty_1"] + 1e-6
+
+
+def _close(shown, exact):
+    """`shown` is `exact` rounded to one decimal (rows are rounded too, hence the slack)."""
+    assert shown == pytest.approx(exact, abs=0.1), (shown, exact)
+
+
+def _half(xs):
+    return stats.t.ppf(0.975, len(xs) - 1) * statistics.stdev(xs) / len(xs) ** 0.5
+
+
+def test_static_summary_follows_from_the_rows():
+    """The README prints the summary block; recompute it from the raw costs."""
+    static = json.loads((RES / "static.json").read_text(encoding="utf-8"))
+    assert [s["vessels"] for s in static["summary"]] == sorted({r["vessels"] for r in static["rows"]})
+    for s in static["summary"]:
+        rows = [r for r in static["rows"] if r["vessels"] == s["vessels"]]
+        mip, bound = [r["mip_cost"] for r in rows], [r["mip_bound"] for r in rows]
+        fcfs_costs = [r["fcfs_cost"] for r in rows]
+        mean = [statistics.fmean(r["alns_costs"]) for r in rows]
+        gap = [100 * (m - c) / c for m, c in zip(mean, mip)]
+        fgap = [100 * (f - c) / c for f, c in zip(fcfs_costs, mip)]
+        _close(s["alns_gap_pct_mean"], statistics.fmean(gap))
+        _close(s["alns_gap_pct_ci_half"], _half(gap))
+        _close(s["fcfs_gap_pct_mean"], statistics.fmean(fgap))
+        _close(s["fcfs_gap_pct_ci_half"], _half(fgap))
+        _close(s["alns_best_gap_pct_mean"], statistics.fmean(
+            100 * (min(r["alns_costs"]) - r["mip_cost"]) / r["mip_cost"] for r in rows))
+        _close(s["alns_gap_to_bound_pct_mean"], statistics.fmean(100 * (m - b) / b for m, b in zip(mean, bound)))
+        _close(s["mip_gap_to_bound_pct_max"], max(100 * (c - b) / c for c, b in zip(mip, bound)))
+        _close(s["mip_saving_vs_fcfs_pct"], 100 * (1 - sum(mip) / sum(fcfs_costs)))
+        _close(s["alns_saving_vs_fcfs_pct"], 100 * (1 - sum(mean) / sum(fcfs_costs)))
+        assert s["instances"] == len(rows)
+        assert s["mip_proven_optimal"] == sum(r["mip_optimal"] for r in rows)
+        assert s["alns_hits_reference"] == sum(min(r["alns_costs"]) <= r["mip_cost"] for r in rows)
+        assert s["alns_mean_beats_mip_incumbent"] == sum(m < c for m, c in zip(mean, mip))
+
+
+def test_replan_summary_follows_from_the_rows():
+    rep = json.loads((RES / "replan.json").read_text(encoding="utf-8"))
+    assert sorted(e["kind"] for e in rep["summary"]) == sorted({r["kind"] for r in rep["rows"]})
+    for e in rep["summary"]:
+        rows = [r for r in rep["rows"] if r["kind"] == e["kind"]]
+        assert e["scenarios"] == len(rows)
+        assert e["clamped_scenarios"] == sum(r["clamped_hours"] > 0 for r in rows)
+        assert e["alns_matches_mip_at_penalty_1"] == sum(
+            r["alns_objective_at_penalty_1"] <= r["mip_objective_at_penalty_1"] + 1e-6 for r in rows)
+        shift = [r["right_shift_extra_cost"] for r in rows]
+        _close(e["right_shift_extra_cost_mean"], statistics.fmean(shift))
+        _close(e["right_shift_extra_cost_ci_half"], _half(shift))
+        _close(e["right_shift_shift_hours_mean"], statistics.fmean(r["right_shift_shift_hours"] for r in rows))
+        for p in e["by_penalty"]:
+            at = [q for r in rows for q in r["replans"] if q["shift_penalty"] == p["shift_penalty"]]
+            assert len(at) == len(rows) and p["all_optimal"] == all(q["optimal"] for q in at)
+            extra = [q["extra_cost"] for q in at]
+            _close(p["extra_cost_mean"], statistics.fmean(extra))
+            _close(p["extra_cost_ci_half"], _half(extra))
+            _close(p["shift_hours_mean"], statistics.fmean(q["shift_hours"] for q in at))
+            _close(p["berth_changes_mean"], statistics.fmean(q["berth_changes"] for q in at))
+
+
+def test_llm_summaries_follow_from_the_rows_and_repeats_are_disclosed():
+    v1 = json.loads((RES / "llm_brief_v1.json").read_text(encoding="utf-8"))
+    runs = [v1] + json.loads((RES / "llm_brief.json").read_text(encoding="utf-8"))["runs"]
+    for run in runs:
+        rows = run["rows"]
+        assert run["schedules"] == len(rows)
+        assert run["accepted_first_try"] == sum(r["attempts"][0]["accepted"] for r in rows)
+        assert run["accepted_after_retry"] == sum(
+            len(r["attempts"]) == 2 and r["attempts"][1]["accepted"] for r in rows)
+        assert run["fell_back"] == sum(not r["attempts"][-1]["accepted"] for r in rows)
+        assert run["final_check_passed"] == sum(not r["final_check_errors"] for r in rows)
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "not independent trials" in text
+    for run in runs[1:]:
+        first, retry = (len({r["attempts"][k]["raw"] for r in run["rows"] if len(r["attempts"]) > k})
+                        for k in (0, 1))
+        assert (f"| `{run['model']}` | {run['decoding']} | {first}, {retry} | "
+                f"{run['accepted_first_try']} of {run['schedules']} |") in text
+
+
+def test_first_screen_states_results_and_limits():
+    lines = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+    top = "\n".join(lines[:lines.index("## What it does")])
+    static = json.loads((RES / "static.json").read_text(encoding="utf-8"))
+    last = static["summary"][-1]
+    proven = sum(r["mip_optimal"] for r in static["rows"])
+    assert f"proved optimality on {proven} of {len(static['rows'])} instances" in top
+    assert f"{last['alns_gap_pct_mean']} ± {last['alns_gap_pct_ci_half']} % at {last['vessels']}" in top
+    assert "Main limits: generated data only" in top
 
 
 def test_committed_brief_example_passes_check():
