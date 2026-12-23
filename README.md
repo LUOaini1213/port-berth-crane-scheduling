@@ -4,6 +4,14 @@ Personal project on generated instances; not a real terminal's data or system.
 
 All instances here come from the documented random generator in this repository. No public benchmark set and no real port data are used (see `docs/sources.md`).
 
+In short:
+
+- Built: an exact MIP, an ALNS heuristic and a first-come-first-served (FCFS) rule for berth and crane planning, plus re-planning after a disruption.
+- Exact against heuristic: the MIP proved optimality on 21 of 25 instances. The mean ALNS gap to the MIP plan is 0.5 ± 1.4 % at 8 vessels and 25.7 ± 54.1 % at 40, where the MIP plan is itself proven optimal on only 2 of 5 instances.
+- Against FCFS, summed cost falls by 13.9 to 48.1 % with the MIP and by 12.3 to 39.1 % with the ALNS, depending on size.
+- Mean extra cost of a disruption, re-optimising with a small stability penalty against only pushing starts later: 16.4 against 65.2 after a delay (cheaper in 4 of 10 scenarios, equal in 6); 35.9 against 110.2 after a breakdown (cheaper in 6 of 10 scenarios, equal in 4).
+- Main limits: generated data only, 5 instances per size (hence the wide intervals), cranes pooled per hour without positions, single disruptions. At the largest size neither method is shown to be close to optimal. MIP runs and re-plans that hit a time limit can come out differently, and worse, on a slower machine or with other package versions.
+
 ## What it does
 
 - Plans which berth each vessel uses, when it starts, and how many quay cranes it gets.
@@ -54,13 +62,13 @@ Cost = priority weight × (1 × waiting hours + 3 × tardiness hours) + 2 × ber
 | medium | 30 | 200 to 290 | 15 to 30 | 1 to 3 | 2 |
 | large | 20 | 300 to 390 | 30 to 54 | 2 to 4 | 3 |
 
-- Terminal `large`: berths of 200, 300, 400, 400 m, 7 cranes.
-- Terminal `small`: berths of 200, 300, 400 m, 5 cranes.
+- Terminal `large` (20, 40 vessels): berths of 200, 300, 400, 400 m, 7 cranes.
+- Terminal `small` (8, 10, 12 vessels): berths of 200, 300, 400 m, 5 cranes.
 - Arrivals: exponential gaps sized for a crane load factor of 0.8. Requested departure: arrival + fastest handling time × a slack drawn from 1.3 to 2.0.
 
 ## Results
 
-Each size has 5 instances. ALNS is run with 5 seeds and 6000 iterations per instance. The MIP has a 120 s limit. Gaps are relative to the MIP solution; ± is the half-width of a 95% t-interval across instances (each instance contributes its mean over seeds). Source: `results/static.json`.
+Each size has 5 instances. ALNS is run with 5 seeds and 6000 iterations per instance. The MIP has a 120 s limit. Gaps are relative to the MIP solution, except the ALNS gap to the MIP bound, which is relative to that bound; ± is the half-width of a 95% t-interval across instances (each instance contributes its mean over seeds). Source: `results/static.json`.
 
 | Vessels | MIP proven optimal | MIP mean s | MIP worst gap to bound % | FCFS gap % | ALNS mean gap % | ALNS best-of-seeds gap % | ALNS mean gap to MIP bound % | ALNS best ≤ MIP | ALNS mean s |
 |---|---|---|---|---|---|---|---|---|---|
@@ -80,7 +88,7 @@ Total cost saved against FCFS (sum over the instances of a size):
 | 20 | 48.1 | 39.1 |
 | 40 | 31.3 | 30.7 |
 
-Reading: the MIP proved optimality on every instance up to 12 vessels. The mean ALNS gap to the MIP grows from 0.5 % at 8 vessels to 25.7 % at 40 vessels, and its confidence interval widens with size. At 40 vessels the MIP proved optimality on only 2 of 5 instances within the limit and its worst remaining gap to its own bound was 50.7 %. The ALNS mean beat the MIP incumbent on 1 of the 5 instances, but the ALNS mean is 54.2 % above the MIP lower bound on average, so at that size neither method is shown to be close to optimal. The ALNS starts from the FCFS plan and never returns a worse one. The MIP plan was also no worse than FCFS on every instance. The FCFS gap in percent is inflated by instances whose optimal cost is very small; the saving on summed cost below is the steadier comparison. Per-instance rows, seeds and bounds are in the results file.
+Reading: the MIP proved optimality on every instance up to 12 vessels. The mean ALNS gap to the MIP grows from 0.5 % at 8 vessels to 25.7 % at 40 vessels, and its confidence interval widens with size. With 5 instances per size every one of these intervals includes zero, so the growth is a pattern in the means, not an established trend; the larger sizes also use the larger terminal. At 40 vessels the MIP proved optimality on only 2 of 5 instances within the limit and its worst remaining gap to its own bound was 50.7 %. The ALNS mean beat the MIP incumbent on 1 of the 5 instances, but the ALNS mean is 54.2 % above the MIP lower bound on average, so at that size neither method is shown to be close to optimal. The ALNS starts from the FCFS plan and never returns a worse one. The MIP plan was also no worse than FCFS on every instance. The FCFS gap in percent is inflated by instances whose optimal cost is very small; the saving on summed cost above is the steadier comparison. Per-instance rows, seeds and bounds are in the results file.
 
 ### Disruption re-planning
 
@@ -100,9 +108,14 @@ Baseline: the MIP plan of each 20-vessel instance. Two disruption types, 2 rando
 - delay: ALNS re-planning reached the MIP objective at penalty 1 in 7 of 10 scenarios; the crane loss had to be clamped to cranes already committed in 0 scenarios.
 - breakdown: ALNS re-planning reached the MIP objective at penalty 1 in 7 of 10 scenarios; the crane loss had to be clamped to cranes already committed in 6 scenarios.
 
+- delay: re-optimising at penalty 1 was cheaper than right-shift repair in 4 of 10 scenarios, equal in 6 and dearer in 0; the median saving was 0.0.
+- breakdown: re-optimising at penalty 1 was cheaper than right-shift repair in 6 of 10 scenarios, equal in 4 and dearer in 0; the median saving was 45.0.
+
 Every baseline plan was proven optimal by the MIP in the run reported here.
 
 Re-run check (2026-11-15): `python scripts/run_experiments.py replan` was run again from the same code. The summary table above came out identical. The only difference: for `large_n20_s4` the field `baseline_optimal` went from true to false (same baseline cost 1048; in the re-run the MIP stopped at the 120 s limit before proving optimality). Source: `results/rerun_check.json`.
+
+This table does depend on machine speed. In a slower run (2026-12-23, other jobs running) 12 of the 60 MIP re-plans came out different. For `large_n20_s4` the time limit stopped the baseline at cost 1050 instead of 1048; breakdown times are drawn from the baseline plan's length, so its scenarios changed too. For `large_n20_s1` one delay re-plan at penalty 3 hit its time limit with an extra cost of 454 instead of 50, worse than right-shift repair: a time-limited re-plan is not guaranteed to be good. Another `large_n20_s1` delay re-plan, at penalty 0, ended at 47 instead of 45. The other 3 instances were identical. Same source file.
 
 Extra cost can be negative after a delay: waiting is counted from the vessel's new arrival time, so a vessel that would have waited at anchor anyway records fewer waiting hours. Scenarios from the same instance share a baseline, so the intervals treat them as more independent than they are.
 
@@ -126,17 +139,19 @@ V06 | berth 3 | start h41 | end h51 | 4 cranes
 
 Local language model, first run (optional, Ollama `gemma3:4b`, not used in tests or CI): for 10 schedules the model was asked to write the narrative with placeholders only, with the original prompt and only the first two rules (no digits, no unknown fields); the retry repeated the same request at `temperature=0`. 0 narratives passed at the first attempt, 0 after the retry, and 10 fell back to the template. 10 of 10 final briefs passed the number check. 20 of the 20 rejected attempts used placeholder names that are not KPI fields (for example `{Alpha}`), so with this model every brief fell back to the template. Source: `results/llm_brief_v1.json`.
 
-Reading those texts, and a few probe answers, showed more failure kinds that the first two rules cannot see: numbers written as words, invented vessel and carrier names, and a field put where a different quantity belongs (a makespan filled with the late hours). Three rules were then added to `fill` and `check_brief`: no number words, no capitalised names inside a sentence, and every field within eight words before or three words after a word that names it. The prompt now states these rules, a retry passes the rejection reason back to the model at `temperature=0.7`, and an option constrains decoding with a JSON schema whose pattern allows no digits and no unknown fields. All of this was designed after seeing the first run, so the table below is a second round, not a blind result. Each configuration was run once.
+These counts are not independent trials. The prompt lists only the field names, never the values, so all 10 schedules sent the model the same request: the first run returned 2 different texts at the first attempt and 1 at the retry. The same holds for the second round below, where the column "Different texts" gives the count per attempt.
 
-| Model | Decoding | Passed at first try | Passed after retry | Fell back to template | Final check passed | Rejection reasons (attempts) |
-|---|---|---|---|---|---|---|
-| `gemma3:4b` | constrained | 0 of 10 | 0 | 10 | 10 of 10 | field not next to a matching word: 20 |
-| `gemma3:4b` | free | 0 of 10 | 0 | 10 | 10 of 10 | field not next to a matching word: 20 |
-| `qwen3.5:4b` | constrained | 10 of 10 | 0 | 0 | 10 of 10 | none |
-| `qwen3.5:4b` | free | 0 of 10 | 0 | 10 | 10 of 10 | field not next to a matching word: 10; number words: 10 |
+Reading those texts, and a few probe answers, showed more failure kinds that the first two rules cannot see: numbers written as words, invented vessel and carrier names, and a field put where a different quantity belongs (a makespan filled with the late hours). Three rules were then added to `fill`: no number words, no capitalised names inside a sentence, and every field within eight words before or three words after a word that names it. `check_brief` repeats the first two on the finished text; it cannot repeat the third, because the placeholders are gone by then. The prompt now states these rules, a retry passes the rejection reason back to the model at `temperature=0.7`, and an option constrains decoding with a JSON schema whose pattern allows no digits and no unknown fields. All of this was designed after seeing the first run, so the table below is a second round, not a blind result. Each configuration was run once.
+
+| Model | Decoding | Different texts (first try, retry) | Passed at first try | Passed after retry | Fell back to template | Final check passed | Rejection reasons (attempts) |
+|---|---|---|---|---|---|---|---|
+| `gemma3:4b` | constrained | 1, 1 | 0 of 10 | 0 | 10 | 10 of 10 | field not next to a matching word: 20 |
+| `gemma3:4b` | free | 1, 1 | 0 of 10 | 0 | 10 | 10 of 10 | field not next to a matching word: 20 |
+| `qwen3.5:4b` | constrained | 1, 0 | 10 of 10 | 0 | 0 | 10 of 10 | none |
+| `qwen3.5:4b` | free | 1, 1 | 0 of 10 | 0 | 10 | 10 of 10 | field not next to a matching word: 10; number words: 10 |
 
 
-Reading the 10 accepted narratives of `qwen3.5:4b` (constrained) after the run: 10 of them call a total an average (for example "average wait times" for the total waiting hours). No rule catches this, so passing the rules does not make a narrative correct. The count is now computed by `audit` in `scripts/llm_brief.py`.
+Reading the 10 accepted narratives of `qwen3.5:4b` (constrained) after the run (different texts among them: 1): 10 of them call a total an average (for example "average wait times" for the total waiting hours). No rule catches this, so passing the rules does not make a narrative correct. The count is now computed by `audit` in `scripts/llm_brief.py`.
 
 The field-position rule also rejects some acceptable sentences: a narrative that wrote that the late vessels "are expected to contribute" the late hours was rejected because no word naming late vessels sits close enough to the field. The template therefore stays the default brief; a model narrative would need a person or a stronger check before use. Every final brief is either an accepted narrative or the template, and both are checked. Source: `results/llm_brief.json`.
 
@@ -157,7 +172,7 @@ python -m venv .venv
 .venv/bin/python scripts/build_readme.py
 ```
 
-MIP runs that stop at the time limit depend on machine speed, so those rows can differ on another machine; instances, FCFS and ALNS costs are deterministic for the pinned versions.
+MIP runs that stop at the time limit depend on machine speed, so those rows, and the re-planning scenarios built on such a plan, can differ on another machine; instances, FCFS and ALNS costs are deterministic for the pinned versions.
 
 ## Limitations
 

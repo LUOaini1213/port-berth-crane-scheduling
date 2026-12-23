@@ -12,6 +12,145 @@
    "rows_affected": 4
   }
  ],
+ "slower_run": {
+  "baseline": {
+   "committed_cost": 1048,
+   "instance": "large_n20_s4",
+   "rerun_cost": 1050,
+   "rerun_optimal": false
+  },
+  "date": "2026-12-23",
+  "differences": [
+   {
+    "committed_extra_cost": 45,
+    "committed_optimal": true,
+    "instance": "large_n20_s1",
+    "kind": "delay",
+    "rerun_extra_cost": 47,
+    "rerun_optimal": false,
+    "scenario_seed": 2,
+    "shift_penalty": 0
+   },
+   {
+    "committed_extra_cost": 50,
+    "committed_optimal": true,
+    "instance": "large_n20_s1",
+    "kind": "delay",
+    "rerun_extra_cost": 454,
+    "rerun_optimal": false,
+    "scenario_seed": 2,
+    "shift_penalty": 3
+   },
+   {
+    "committed_extra_cost": -21,
+    "committed_optimal": true,
+    "instance": "large_n20_s4",
+    "kind": "delay",
+    "rerun_extra_cost": -23,
+    "rerun_optimal": true,
+    "scenario_seed": 1,
+    "shift_penalty": 0
+   },
+   {
+    "committed_extra_cost": 14,
+    "committed_optimal": true,
+    "instance": "large_n20_s4",
+    "kind": "delay",
+    "rerun_extra_cost": 15,
+    "rerun_optimal": true,
+    "scenario_seed": 2,
+    "shift_penalty": 0
+   },
+   {
+    "committed_extra_cost": 28,
+    "committed_optimal": true,
+    "instance": "large_n20_s4",
+    "kind": "delay",
+    "rerun_extra_cost": 26,
+    "rerun_optimal": true,
+    "scenario_seed": 2,
+    "shift_penalty": 1
+   },
+   {
+    "committed_extra_cost": 28,
+    "committed_optimal": true,
+    "instance": "large_n20_s4",
+    "kind": "delay",
+    "rerun_extra_cost": 26,
+    "rerun_optimal": true,
+    "scenario_seed": 2,
+    "shift_penalty": 3
+   },
+   {
+    "committed_extra_cost": 99,
+    "committed_optimal": true,
+    "instance": "large_n20_s4",
+    "kind": "breakdown",
+    "rerun_extra_cost": 97,
+    "rerun_optimal": true,
+    "scenario_seed": 1,
+    "shift_penalty": 0
+   },
+   {
+    "committed_extra_cost": 115,
+    "committed_optimal": true,
+    "instance": "large_n20_s4",
+    "kind": "breakdown",
+    "rerun_extra_cost": 102,
+    "rerun_optimal": true,
+    "scenario_seed": 1,
+    "shift_penalty": 1
+   },
+   {
+    "committed_extra_cost": 140,
+    "committed_optimal": true,
+    "instance": "large_n20_s4",
+    "kind": "breakdown",
+    "rerun_extra_cost": 137,
+    "rerun_optimal": true,
+    "scenario_seed": 1,
+    "shift_penalty": 3
+   },
+   {
+    "committed_extra_cost": 44,
+    "committed_optimal": true,
+    "instance": "large_n20_s4",
+    "kind": "breakdown",
+    "rerun_extra_cost": 0,
+    "rerun_optimal": true,
+    "scenario_seed": 2,
+    "shift_penalty": 0
+   },
+   {
+    "committed_extra_cost": 45,
+    "committed_optimal": true,
+    "instance": "large_n20_s4",
+    "kind": "breakdown",
+    "rerun_extra_cost": 0,
+    "rerun_optimal": true,
+    "scenario_seed": 2,
+    "shift_penalty": 1
+   },
+   {
+    "committed_extra_cost": 69,
+    "committed_optimal": true,
+    "instance": "large_n20_s4",
+    "kind": "breakdown",
+    "rerun_extra_cost": 0,
+    "rerun_optimal": true,
+    "scenario_seed": 2,
+    "shift_penalty": 3
+   }
+  ],
+  "instances_identical": [
+   "large_n20_s2",
+   "large_n20_s3",
+   "large_n20_s5"
+  ],
+  "replans": 60,
+  "replans_different": 12,
+  "what": "the MIP baselines and the 60 MIP re-plans, same code and time limits, while other jobs were running"
+ },
  "stage": "replan",
  "summary_identical": true
 }
